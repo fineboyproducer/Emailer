@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const { pool } = require("../db");
 const { sequenceConfig } = require("../sequence/config");
 const { verifyPaystackSignature, handlePaystackEvent } = require("../sequence/purchases");
+const { forwardPaystack } = require("../sequence/forward");
 
 const router = express.Router();
 
@@ -186,6 +187,8 @@ router.post("/paystack", async (req, res) => {
   let event;
   try { event = JSON.parse(req.body.toString("utf8")); }
   catch { return res.status(400).json({ ok: false, error: "invalid JSON" }); }
+  // Optional: give the website's verified-payments recorder its own copy. Fire and forget; never affects the reply.
+  forwardPaystack(req.body, req.get("x-paystack-signature"), String(process.env.PAYSTACK_FORWARD_URL || "").trim());
   try {
     const result = await handlePaystackEvent(event, cfg);
     if (result.recorded) console.log(`[paystack] recorded ${result.recorded} purchase${result.created ? "" : " (already known)"}`);

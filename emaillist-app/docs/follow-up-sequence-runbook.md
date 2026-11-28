@@ -27,6 +27,7 @@ POST to `/api/public/live/sequence/test?step=B1` (header `x-cron-secret`) sends 
 ## Record purchases automatically (Paystack)
 1. Add your Paystack **secret** key as `PAYSTACK_SECRET_KEY` in Render (never in GitHub).
 2. In Paystack, Settings, API Keys & Webhooks, set the **Live webhook URL** to `https://emailer-0w2b.onrender.com/api/webhooks/paystack`.
+   Optional: to also feed the website's verified-payments dashboard, set `PAYSTACK_FORWARD_URL` in Render to the website's Supabase function address (`https://<project-ref>.supabase.co/functions/v1/paystack-webhook`). The Emailer then passes an identical copy of each verified Paystack event on, without waiting for it and without changing its own reply. Leave it unset to turn this off.
 3. The amount decides the product (35,000, 27,750 or 99,700 naira). Other amounts, such as the Release Checklist, are ignored.
 
 ## Record a purchase by hand (Supabase SQL editor, the Emailer's project)
