@@ -196,6 +196,28 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   assert.ok(!r.would_send.some((x) => x.startsWith("X1 -> ada")), "never twice to the same person");
   step("broadcast: daytime only, one per person, link and unsubscribe present");
 
+  // 10c. Archiving finished lives: the live table empties, the sequence keeps every lead, history is kept.
+  const { archiveFinishedLives } = require(path.join(APP, "src/live/archive.js"));
+  const nBefore = Number((await q("select count(*) n from live_registrations"))[0].n);
+  let a = await archiveFinishedLives({ now: Date.parse("2026-11-07T05:59:00+01:00"), dryRun: true });
+  const older = Number((await q("select count(*) n from live_registrations where event_date < '2026-11-06'"))[0].n);
+  assert.equal(a.wouldArchive, older, "the 6 Nov live is not archived before 06:00 WAT on 7 Nov, only older ones");
+  a = await archiveFinishedLives({ now: Date.parse("2026-11-07T06:01:00+01:00"), dryRun: true });
+  assert.ok(a.wouldArchive > older, "after 06:00 WAT the next morning it is");
+  const leadsBefore = (await sequenceStatus()).leadsInSequence;
+  a = await archiveFinishedLives({ now: Date.parse("2026-11-20T10:00:00+01:00") });
+  assert.equal(a.ok, true);
+  const left = await q("select event_date::text d from live_registrations");
+  assert.equal(a.archived + left.length, nBefore, "nothing lost or duplicated ");
+  assert.ok(left.every((x) => x.d > "2026-11-18"), "only a live that is still to come stays in the live table: " + JSON.stringify(left));
+  assert.equal(Number((await q("select count(*) n from live_registrations_archive"))[0].n), a.archived);
+  assert.equal((await sequenceStatus()).leadsInSequence, leadsBefore, "nobody drops out of the sequence");
+  r = await runSequence({ now: day1 + 6 * 24 * 3600000, dryRun: true });
+  assert.equal(r.ok !== false, true);
+  a = await archiveFinishedLives({ now: Date.parse("2026-11-20T10:05:00+01:00") });
+  assert.equal(a.archived, 0, "running it again moves nothing");
+  step("archive: finished lives move out, the live table is fresh, the sequence still sees every lead");
+
   // 11. The scheduler call carries the sequence along and a sequence problem cannot break reminders.
   h = await fetch(`${BASE}/api/public/live/cron?dry_run=1`, { method: "POST", headers: { "x-cron-secret": CRON } }); const cj = await h.json();
   assert.ok(cj.sequence && cj.sequence.dryRun === true); step("the existing scheduler call also runs the sequence (here as a dry run)");
