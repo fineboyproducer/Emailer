@@ -88,7 +88,10 @@ async function reconcile({ dryRun = false, now = Date.now(), fetchImpl = fetch }
   if (emails.length) {
     const { rows } = await pool.query(
       `SELECT lower(email) AS email, to_char(event_date, 'YYYY-MM-DD') AS d, unsubscribed_at
-         FROM live_registrations WHERE lower(email) = ANY($1::text[])`,
+         FROM (SELECT email, event_date, unsubscribed_at FROM live_registrations
+               UNION ALL
+               SELECT email, event_date, unsubscribed_at FROM live_registrations_archive) x
+        WHERE lower(email) = ANY($1::text[])`,
       [emails]
     );
     for (const r of rows) existing.set(keyOf(r.email, r.d), r.unsubscribed_at);

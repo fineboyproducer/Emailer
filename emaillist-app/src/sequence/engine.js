@@ -103,7 +103,9 @@ async function loadLeads() {
   const { rows } = await pool.query(
     `SELECT lower(c.email) AS email, c.name, c.unsubscribe_token AS token,
             to_char(min(r.event_date), 'YYYY-MM-DD') AS anchor
-       FROM live_registrations r
+       FROM (SELECT email, event_date, unsubscribed_at FROM live_registrations
+             UNION ALL
+             SELECT email, event_date, unsubscribed_at FROM live_registrations_archive) r
        JOIN contacts c ON lower(c.email) = lower(r.email)
       WHERE c.status = 'active'
       GROUP BY c.id, c.email, c.name, c.unsubscribe_token

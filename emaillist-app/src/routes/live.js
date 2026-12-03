@@ -10,6 +10,7 @@ const { runReminders, sendConfirmationNow } = require("../live/reminders");
 const { esc } = require("../live/templates");
 const { liveStatus } = require("../live/status");
 const { runSequence, sendTest, sequenceStatus } = require("../sequence/engine");
+const { archiveFinishedLives } = require("../live/archive");
 
 // Public endpoints for the live registration page and the reminder scheduler.
 // Mounted at /api/public/live (see server.js). None of these need the admin login.
@@ -85,6 +86,8 @@ router.post("/cron", async (req, res) => {
     // in it is reported under "sequence" without turning the reminder run red.
     try { summary.sequence = await runSequence({ dryRun }); }
     catch (err) { console.error("[sequence] run failed:", err.message); summary.sequence = { ok: false, error: err.message }; }
+    // After the live is over its registrations move to the archive table, so the live table stays fresh.
+    summary.archive = await archiveFinishedLives({ dryRun });
     res.status(summary.ok ? 200 : 500).json(summary);
   } catch (err) {
     console.error("[live] cron run failed:", err.message);
@@ -152,6 +155,7 @@ router.post("/stop-emails", async (req, res) => {
     if (!contact) return res.status(404).type("html").send(page("This link isn't valid.", "Open the unsubscribe link in your email again."));
     await pool.query("UPDATE contacts SET status = 'unsubscribed' WHERE id = $1", [contact.id]);
     await pool.query("UPDATE live_registrations SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE contact_id = $1", [contact.id]);
+    await pool.query("UPDATE live_registrations_archive SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE contact_id = $1", [contact.id]);
     if (req.body && req.body["List-Unsubscribe"]) return res.status(200).send("Unsubscribed.");
     res.type("html").send(page("You're unsubscribed.", "You won't get any more emails from Fineboy Producer."));
   } catch (err) {
@@ -209,6 +213,10 @@ router.post("/unsubscribe", async (req, res) => {
     }
     await pool.query(
       "UPDATE live_registrations SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE contact_id = $1",
+      [contact.id]
+    );
+    await pool.query(
+      "UPDATE live_registrations_archive SET unsubscribed_at = COALESCE(unsubscribed_at, now()) WHERE contact_id = $1",
       [contact.id]
     );
     // Mail apps' one-click button posts "List-Unsubscribe=One-Click" and ignores the body;

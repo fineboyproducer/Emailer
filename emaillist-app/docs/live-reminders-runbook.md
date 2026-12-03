@@ -153,3 +153,12 @@ Also: GitHub Actions tab (a green run every 5 minutes), Resend dashboard (delive
 4. **Website function:** delete `export-live-registrations` or rotate/remove `LIVE_EXPORT_SECRET`. Nothing else depends on it.
 
 Merge commits are reverted with `git revert -m 1 <merge commit>`; no history needs rewriting.
+
+## Weekly reset: past registrations move to the archive
+
+From 06:00 WAT the morning after each live, the scheduler moves that live's registrations (and their reminder history) from `live_registrations` into `live_registrations_archive` (and `live_reminder_log_archive`). `live_registrations` then only holds the upcoming live.
+
+- The follow-up sequence reads both tables, so nobody drops out of it.
+- A registration that still has a reminder waiting to send is not moved.
+- The very first run also moves all older registrations in one go.
+- To see everyone ever registered: `select * from live_registrations_archive union all ...` or just query the archive for past lives.
