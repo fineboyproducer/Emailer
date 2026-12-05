@@ -43,6 +43,13 @@
         after doing so.
       </p>
     </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2>Live masterclass: Google Meet links</h2>
+      <p class="helptext">Paste each Friday's Meet link here. It only goes out in reminder emails to people who registered, and is never put on the website.</p>
+      <div id="meetList"></div>
+      <div id="meetMsg" class="msg" style="display:none;margin-top:16px;"></div>
+    </div>
   </div>
 
   <script src="/js/app.js"></script>
@@ -88,6 +95,35 @@
     });
 
     loadStatus();
+
+    const meetMsg = document.getElementById("meetMsg");
+    function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    async function loadMeet() {
+      try {
+        const data = await api("/api/settings/live-meet");
+        document.getElementById("meetList").innerHTML = data.lives.map((l) => `
+          <div class="detail-row" style="align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="label" style="min-width:220px;">${esc(l.label)}<br>${l.url ? pill("Link set", true) : pill("Not set yet", false)}</div>
+            <input type="url" data-date="${esc(l.date)}" value="${esc(l.url)}" placeholder="https://meet.google.com/abc-defg-hij" style="flex:1;min-width:220px;">
+            <button class="btn btn-secondary" data-save="${esc(l.date)}">Save</button>
+          </div>`).join("");
+        document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", async () => {
+          hideMsg(meetMsg);
+          const date = b.getAttribute("data-save");
+          const url = document.querySelector('input[data-date="' + date + '"]').value.trim();
+          b.disabled = true;
+          try {
+            await api("/api/settings/live-meet", { method: "POST", body: JSON.stringify({ date, url }) });
+            showMsg(meetMsg, "Saved.", "success");
+            loadMeet();
+          } catch (err) { showMsg(meetMsg, err.message); }
+          finally { b.disabled = false; }
+        }));
+      } catch (err) {
+        document.getElementById("meetList").textContent = "Could not load the live dates: " + err.message;
+      }
+    }
+    loadMeet();
   </script>
 </body>
 </html>

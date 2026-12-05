@@ -32,6 +32,7 @@ process.env.RESEND_API_KEY = "re_test_key";
 process.env.FROM_EMAIL = "live@fineboyproducer.com.ng";
 process.env.FROM_NAME = "Fineboy Producer";
 process.env.CRON_SECRET = CRON;
+process.env.ADMIN_PASSWORD = "test-admin-password";
 process.env.SITE_EXPORT_URL = `http://localhost:${FN_PORT}/functions/v1/export-live-registrations`;
 process.env.SITE_EXPORT_SECRET = SECRET;
 process.env.SUPABASE_DB_URL = "postgresql://u:p@127.0.0.1:1/none"; // never used: the db module is replaced below
@@ -345,6 +346,27 @@ const until = async (fn, ms = 6000) => { const t = Date.now(); while (Date.now()
   w = await runWorkflow({ EMAILER_URL: "", CRON_SECRET: "" }); assert.notEqual(w.status, 0); step("workflow script: missing repository secrets -> exit 1 with a clear message");
 
   // ===== 14. Production start: a separate process, as Render runs it =====
+  // Settings page: add the Meet link without SQL.
+  const ROOT = `http://localhost:${PORT}`;
+  assert.ok([301, 302, 401].includes((await fetch(`${ROOT}/api/settings/live-meet`, { redirect: "manual" })).status), "not logged in -> refused");
+  const m_lg = await fetch(`${ROOT}/api/auth/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: "test-admin-password" }) });
+  assert.equal(m_lg.status, 200);
+  const m_cookie = (m_lg.headers.get("set-cookie") || "").split(";")[0];
+  const m_J = { "Content-Type": "application/json", Cookie: m_cookie };
+  const m_r0 = await fetch(`${ROOT}/api/settings/live-meet`, { headers: m_J }); const m_t0 = await m_r0.text(); assert.equal(m_r0.status, 200, m_r0.status + " " + m_t0.slice(0, 200) + " cookie=" + m_J.Cookie); let m_lm = JSON.parse(m_t0);
+  assert.equal(m_lm.lives.length, 4);
+  const meetDate = m_lm.lives[1].date;
+  let m_bad = await fetch(`${ROOT}/api/settings/live-meet`, { method: "POST", headers: m_J, body: JSON.stringify({ date: meetDate, url: "https://evil.example/x" }) });
+  assert.equal(m_bad.status, 400);
+  m_bad = await fetch(`${ROOT}/api/settings/live-meet`, { method: "POST", headers: m_J, body: JSON.stringify({ date: "1999-01-01", url: "https://meet.google.com/abc-defg-hij" }) });
+  assert.equal(m_bad.status, 400, "only upcoming dates");
+  const m_okr = await fetch(`${ROOT}/api/settings/live-meet`, { method: "POST", headers: m_J, body: JSON.stringify({ date: meetDate, url: "https://meet.google.com/abc-defg-hij" }) });
+  assert.equal(m_okr.status, 200);
+  await fetch(`${ROOT}/api/settings/live-meet`, { method: "POST", headers: m_J, body: JSON.stringify({ date: meetDate, url: "https://meet.google.com/zzz-yyyy-xxx" }) });
+  m_lm = await (await fetch(`${ROOT}/api/settings/live-meet`, { headers: m_J })).json();
+  assert.equal(m_lm.lives[1].url, "https://meet.google.com/zzz-yyyy-xxx", "saved, and replacing works");
+  step("settings page: Meet link saved without SQL (login required, only Meet links, only upcoming dates, can be replaced)");
+
   const child = spawn(process.execPath, ["server.js"], { cwd: APP, env: { PATH: process.env.PATH, PORT: "3997", NODE_ENV: "production", SUPABASE_DB_URL: "postgresql://u:p@127.0.0.1:1/none", APP_URL: "http://localhost:3997" } });
   let out = ""; child.stdout.on("data", (d) => (out += d)); child.stderr.on("data", (d) => (out += d));
   assert.ok(await until(async () => { try { return (await fetch("http://localhost:3997/api/public/live/health")).ok; } catch { return false; } }, 8000), out);

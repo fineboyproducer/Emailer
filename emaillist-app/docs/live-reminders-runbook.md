@@ -162,3 +162,7 @@ From 06:00 WAT the morning after each live, the scheduler moves that live's regi
 - A registration that still has a reminder waiting to send is not moved.
 - The very first run also moves all older registrations in one go.
 - To see everyone ever registered: `select * from live_registrations_archive union all ...` or just query the archive for past lives.
+
+## Adding the weekly Google Meet link (no SQL)
+
+Open the Emailer dashboard -> Settings -> "Live masterclass: Google Meet links". The next four Fridays are listed; paste the Meet link for the Friday and press Save. Only real `https://meet.google.com/...` links are accepted. The old SQL way still works but is no longer needed.
