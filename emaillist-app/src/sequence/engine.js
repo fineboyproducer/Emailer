@@ -9,6 +9,8 @@ const { loadSteps, loadBroadcasts } = require("./content");
 const { render } = require("./render");
 const { mask, maskIn } = require("../live/mask");
 
+const { FREE_SEGMENT } = require("./free");
+
 const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const MAX_ATTEMPTS = 3;
 const STALE_PENDING_MS = 15 * MIN;
@@ -32,7 +34,7 @@ function watDayStartMs(nowMs) {
 //   purchases: [{ email, product, atMs }]
 //   buyers:    Map(email -> { name, token })                    active contacts, used for the buyer track
 //   logs:      [{ email, step, status, attempts, updated_at }]
-function plan(nowMs, { leads, purchases, buyers, logs, audience = [] }, cfg, steps = loadSteps(), broadcasts = loadBroadcasts()) {
+function plan(nowMs, { leads, purchases, buyers, logs, audience = [], free = [] }, cfg, steps = loadSteps(), broadcasts = loadBroadcasts()) {
   const logBy = new Map(logs.map((l) => [`${l.email}|${l.step}`, l]));
   const bought = new Set(purchases.map((p) => p.email));
   const daySteps = steps.filter((s) => s.unit === "day" && (s.track === "lead" || s.track === "long"));
@@ -49,8 +51,29 @@ function plan(nowMs, { leads, purchases, buyers, logs, audience = [] }, cfg, ste
   };
 
   const jobs = [];
+  const freeEmails = new Set(free.map((f) => f.email));
+
+  // Free Blueprint sign-ups. F0 delivers the Blueprint; the later emails count days from the day F0 went out
+  // and stop as soon as the person buys anything.
+  const freeSteps = steps.filter((s) => s.track === "free");
+  for (const person of free) {
+    if (!wanted(person.email)) continue;
+    const first = logBy.get(`${person.email}|F0`);
+    for (const step of freeSteps) {
+      let at = nowMs;
+      if (step.id !== "F0") {
+        if (first?.status !== "sent" || bought.has(person.email)) continue;
+        at = watDayStartMs(new Date(first.sent_at).getTime()) + step.n * DAY + cfg.sendHourWat * HOUR;
+        if (nowMs < at || nowMs >= at + cfg.leadLateHours * HOUR) continue;
+      }
+      if (!retryable(person.email, step.id)) continue;
+      jobs.push({ email: person.email, name: person.name, token: person.token, step, dueMs: at });
+    }
+  }
+
   for (const lead of leads) {
-    if (!wanted(lead.email)) continue;
+    // Free sign-ups already have the Blueprint, so the live follow-ups (which sell it) skip them.
+    if (!wanted(lead.email) || freeEmails.has(lead.email)) continue;
     // Someone only joins the sequence if its first email actually went out. A person whose first email's
     // window passed (for example because the sequence was switched on later) never gets a mid-story email.
     const started = logBy.get(`${lead.email}|${firstId}`)?.status === "sent";
@@ -114,6 +137,18 @@ async function loadLeads() {
   return rows;
 }
 
+async function loadFree() {
+  const { rows } = await pool.query(
+    `SELECT lower(c.email) AS email, c.name, c.unsubscribe_token AS token
+       FROM contacts c
+       JOIN contact_segments cs ON cs.contact_id = c.id
+       JOIN segments s ON s.id = cs.segment_id
+      WHERE c.status = 'active' AND lower(s.name) = lower($1)`,
+    [FREE_SEGMENT]
+  );
+  return rows;
+}
+
 async function loadAudience() {
   const { rows } = await pool.query(
     "SELECT lower(email) AS email, name, unsubscribe_token AS token FROM contacts WHERE status = 'active' ORDER BY id"
@@ -136,7 +171,7 @@ async function loadBuyers(emails) {
 }
 
 async function loadLogs() {
-  const { rows } = await pool.query("SELECT id, email, step, status, attempts, updated_at FROM sequence_log");
+  const { rows } = await pool.query("SELECT id, email, step, status, attempts, updated_at, sent_at FROM sequence_log");
   return rows;
 }
 
@@ -204,11 +239,11 @@ async function runSequence({ dryRun = false, now = Date.now() } = {}) {
     if (!configStatus().configured) return { ok: false, enabled: cfg.enabled, error: "Email is not configured." };
     if (!cfg.appUrl) return { ok: false, enabled: cfg.enabled, error: "APP_URL is not set, so unsubscribe links can't be built." };
 
-    const [leads, purchases, logs, audience] = await Promise.all([loadLeads(), loadPurchases(), loadLogs(), loadAudience()]);
+    const [leads, purchases, logs, audience, free] = await Promise.all([loadLeads(), loadPurchases(), loadLogs(), loadAudience(), loadFree()]);
     const buyers = await loadBuyers([...new Set(purchases.map((p) => p.email))]);
     const logByKey = new Map(logs.map((l) => [`${l.email}|${l.step}`, l]));
 
-    const due = plan(now, { leads, purchases, buyers, logs, audience }, cfg);
+    const due = plan(now, { leads, purchases, buyers, logs, audience, free }, cfg);
     const used = await sentToday(now);
     const room = Math.max(0, cfg.dailyCap - used);
     const jobs = due.slice(0, Math.min(room, cfg.maxPerRun));
@@ -239,6 +274,29 @@ async function runSequence({ dryRun = false, now = Date.now() } = {}) {
     return summary;
   } finally {
     running = false;
+  }
+}
+
+// Sends the Blueprint delivery email (F0) straight after a free sign-up. The person asked for it, so it does not
+// wait for SEQ_ENABLED or the daily cap. sequence_log makes sure it goes out only once.
+async function deliverFree(email) {
+  const cfg = sequenceConfig();
+  try {
+    if (!configStatus().configured || !cfg.appUrl) return;
+    if (cfg.onlyEmail && email !== cfg.onlyEmail) return;
+    const step = loadSteps().find((s) => s.id === "F0");
+    const who = (await loadBuyers([email])).get(email);          // active contacts only
+    if (!who) return;
+    const existing = (await pool.query("SELECT id, status, attempts FROM sequence_log WHERE email = $1 AND step = 'F0'", [email])).rows[0];
+    if (existing && (existing.status !== "failed" || existing.attempts >= MAX_ATTEMPTS)) return;
+    const logId = await claim({ email, step }, existing);
+    if (!logId) return;
+    let result;
+    try { result = await sendStep(cfg, step, who.name, who.token, { to: email }); }
+    catch (err) { result = { ok: false, error: (err && err.message) || String(err) }; }
+    await finish(logId, result);
+  } catch (err) {
+    console.error("[free] delivery failed:", maskIn(err.message));
   }
 }
 
@@ -279,4 +337,4 @@ async function sequenceStatus(now = Date.now()) {
   };
 }
 
-module.exports = { plan, runSequence, sendTest, sequenceStatus, watMidnightMs, watDayStartMs };
+module.exports = { plan, deliverFree, runSequence, sendTest, sequenceStatus, watMidnightMs, watDayStartMs };

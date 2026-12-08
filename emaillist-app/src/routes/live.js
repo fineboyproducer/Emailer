@@ -9,7 +9,8 @@ const { cleanRegistration, registerLive } = require("../live/register");
 const { runReminders, sendConfirmationNow } = require("../live/reminders");
 const { esc } = require("../live/templates");
 const { liveStatus } = require("../live/status");
-const { runSequence, sendTest, sequenceStatus } = require("../sequence/engine");
+const { runSequence, sendTest, sequenceStatus, deliverFree } = require("../sequence/engine");
+const { registerFree } = require("../sequence/free");
 const { archiveFinishedLives } = require("../live/archive");
 
 // Public endpoints for the live registration page and the reminder scheduler.
@@ -69,6 +70,22 @@ router.post("/register", registerLimiter, async (req, res) => {
   } catch (err) {
     console.error("[live] register failed:", err.message);
     res.status(500).json({ ok: false, error: "Could not save your registration." });
+  }
+});
+
+// POST /api/public/live/free  { first_name, email, company_website }   - the free Blueprint page
+router.post("/free", registerLimiter, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  if (body.company_website) return res.json({ ok: true });
+  const clean = cleanRegistration(body);
+  if (!clean.ok) return res.status(400).json({ ok: false, error: clean.error });
+  try {
+    await registerFree(clean.value);
+    res.json({ ok: true });
+    setImmediate(() => deliverFree(clean.value.email));
+  } catch (err) {
+    console.error("[free] sign-up failed:", err.message);
+    res.status(500).json({ ok: false, error: "Could not save your details." });
   }
 });
 

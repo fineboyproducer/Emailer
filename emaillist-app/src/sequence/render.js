@@ -48,7 +48,9 @@ function render(step, { name }, unsubscribeUrl, opts = {}) {
     }
   }
 
-  const reason = step.track.startsWith("buyer")
+  const reason = step.track === "free"
+    ? "You're getting this because you asked for the free 100K Streams Artist Blueprint at fineboyproducer.com.ng."
+    : step.track.startsWith("buyer")
     ? "You're getting this because you bought from Fineboy Producer."
     : "You're getting this because you registered for a live masterclass at fineboyproducer.com.ng.";
   const subject = (opts.subjectPrefix || "") + fill(step.subject);

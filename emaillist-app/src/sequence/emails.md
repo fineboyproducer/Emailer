@@ -1,7 +1,8 @@
 # Follow-up email sequence. One block per email:
 #   === ID | track | when ===
 #   track: lead (sales emails to people who registered for a live), long (keep-warm emails, never skipped for buyers),
-#          buyer-blueprint / buyer-bundle (sent after that purchase is recorded)
+#          buyer-blueprint / buyer-bundle (sent after that purchase is recorded),
+#          free (free Blueprint sign-ups: F0 delivers it at once, "day N" counts from the day F0 went out)
 #   when:  "day N" = N days after the Friday of their first live (sent at SEQ_SEND_HOUR_WAT)
 #          "hours N" = N hours after the purchase was recorded
 # Body is plain markdown: paragraphs, "- " bullets, "1. " lists, **bold**, *italic*, [text](https://link). {{name}} = first name.
@@ -601,3 +602,76 @@ I normally charge ₦1.3M. For this offer I'm opening **3 spots at ₦99,700**, 
 — Fineboy
 
 P.S. Pay once. Book your strategy call straight after.
+
+=== F0 | free | hours 0 ===
+Subject: Your 100K Streams Artist Blueprint is here
+Preview: Open it now, before life gets in the way.
+
+Hey {{name}},
+
+Here is your Blueprint.
+
+[Download the Blueprint →](https://fineboyproducer.com.ng/free/download/?utm_source=email&utm_campaign=f0)
+
+Don't save it for later. Open it tonight and write two sentences:
+
+1. Who is my music for?
+2. Where do I want my music to be in 12 months?
+
+Then start with **Clarity**.
+
+— Fineboy
+
+=== F1 | free | day 1 ===
+Subject: You have the map. Who's driving?
+Preview: A plan on your phone changes nothing until you move.
+
+Hey {{name}},
+
+You have the Blueprint. Good.
+
+Now your next song comes out. What do you do on day 1? Day 7? Day 30?
+
+If you're not sure, that's where releases die. Three good days, then silence.
+
+The **Artist Growth Bundle** is how you execute: the 30 Days Release Plan, the Secret Playbook, the No BS Promo Guide and the artist community.
+
+₦27,750.
+
+[Get the full plan →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f1)
+
+— Fineboy
+
+=== F2 | free | day 2 ===
+Subject: Add up what you've spent on promo
+Preview: Promoters, ads, influencers. And what stayed?
+
+Hey {{name}},
+
+Promoters. Ads. Influencers. Playlisting.
+
+Add it up. Then ask what stayed after the money stopped.
+
+It's not your talent. You've been paying for attention with no strategy behind it. Strategy works.
+
+The Artist Growth Bundle gives you that strategy as daily moves, for ₦27,750.
+
+[Stop guessing. Get the Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f2)
+
+— Fineboy
+
+=== F3 | free | day 4 ===
+Subject: Your next release is coming either way
+Preview: With a plan, or without one.
+
+Hey {{name}},
+
+You're going to release again. The only question is whether you go in with a plan.
+
+Picture it: you know every move before the song drops, and you're building fans who know your lyrics word for word.
+
+The Artist Growth Bundle is ₦27,750, with a 90-day "No Long Talk" money-back guarantee.
+
+[Get the Bundle now →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f3)
+
+— Fineboy

@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const HEADER = /^=== (\w+) \| (lead|long|buyer-blueprint|buyer-bundle) \| (day|hours) (\d+) ===$/;
+const HEADER = /^=== (\w+) \| (lead|long|free|buyer-blueprint|buyer-bundle) \| (day|hours) (\d+) ===$/;
 // One-off sends to the whole list live in broadcasts.md: "=== X1 | broadcast | on 2026-11-20 ===".
 const BROADCAST_HEADER = /^=== (\w+) \| (broadcast) \| on (\d{4}-\d{2}-\d{2}) ===$/;
 

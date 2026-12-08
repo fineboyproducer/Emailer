@@ -177,7 +177,7 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   h = await fetch(`${BASE}/api/public/live/sequence/test?step=B1`, { method: "POST", headers: { "x-cron-secret": CRON } }); assert.equal(h.status, 200);
   assert.equal(sent.at(-1).to, "me@example.com"); step("test endpoint: needs the secret");
   h = await fetch(`${BASE}/api/public/live/sequence/status`, { headers: { "x-cron-secret": CRON } }); const stj = await h.json();
-  assert.equal(stj.ok, true); assert.equal(stj.emails, 21); assert.equal(stj.paystackWebhookConfigured, true); assert.ok(!JSON.stringify(stj).includes(PSK));
+  assert.equal(stj.ok, true); assert.equal(stj.emails, 25); assert.equal(stj.paystackWebhookConfigured, true); assert.ok(!JSON.stringify(stj).includes(PSK));
   step("status endpoint: reports the setup and never shows a secret");
 
   // 10b. A one-off broadcast goes out the same way: daytime only, once per person, within the cap, after the sequence emails.
@@ -221,6 +221,16 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   // 11. The scheduler call carries the sequence along and a sequence problem cannot break reminders.
   h = await fetch(`${BASE}/api/public/live/cron?dry_run=1`, { method: "POST", headers: { "x-cron-secret": CRON } }); const cj = await h.json();
   assert.ok(cj.sequence && cj.sequence.dryRun === true); step("the existing scheduler call also runs the sequence (here as a dry run)");
+
+  // 12. Free Blueprint sign-up: saved, delivered once, and not repeated.
+  const freeSignup = () => fetch(`${BASE}/api/public/live/free`, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ first_name: "Zed", email: "zed@example.com" }) });
+  assert.equal((await freeSignup()).status, 200); await sleep(400);
+  assert.equal((await freeSignup()).status, 200); await sleep(400);
+  assert.equal(to("zed@example.com").length, 1);
+  assert.match(to("zed@example.com")[0].subject, /Blueprint is here/);
+  r = await runSequence({ dryRun: true });
+  assert.ok(!r.would_send.some((x) => x.startsWith("F0")));
+  step("free sign-up: Blueprint delivered once");
 
   console.log("\nSEQUENCE INTEGRATION CHECKS PASSED");
   process.exit(0);

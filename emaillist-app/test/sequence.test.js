@@ -20,9 +20,10 @@ const input = (over = {}) => ({ leads: [lead()], purchases: [], buyers: new Map(
 const ids = (jobs) => jobs.map((j) => j.step.id);
 const sentLog = (step, email = "ada@example.com") => ({ email, step, status: "sent", attempts: 1, updated_at: new Date() });
 
-test("content: all 21 emails parse, with the expected tracks and days", () => {
-  assert.equal(steps.length, 21);
-  assert.equal(new Set(steps.map((s) => s.id)).size, 21);
+test("content: all 25 emails parse, with the expected tracks and days", () => {
+  assert.equal(steps.length, 25);
+  assert.equal(new Set(steps.map((s) => s.id)).size, 25);
+  assert.deepEqual(steps.filter((s) => s.track === "free").map((s) => `${s.id}:${s.n}`), ["F0:0", "F1:1", "F2:2", "F3:4"]);
   const lead = steps.filter((s) => s.track === "lead").map((s) => `${s.id}:${s.n}`).join(" ");
   assert.equal(lead, "B1:1 B2:2 B3:3 B4:4 B5:5 B6:6 U1:8 U2:10 U3:12 U4:14 A1:15 A2:17 A3:19 A4:21");
   assert.deepEqual(steps.filter((s) => s.track === "long").map((s) => s.id), ["N1", "N2", "N3"]);
@@ -195,4 +196,14 @@ test("plan: sequence emails are queued ahead of a broadcast when the daily cap i
   const jobs = plan(wat("2026-11-20T10:00:00"), { leads: [lead], purchases: [], buyers: new Map(), logs: [sentLog("B1")], audience: [{ email: "zed@example.com", name: "Zed", token: "t9" }] }, cfg, steps, loadBroadcasts());
   assert.ok(jobs.length >= 2);
   assert.equal(jobs[jobs.length - 1].step.id, "X1", "the broadcast is last in line");
+});
+
+test("free sign-ups: delivery first, then bundle emails by day, never the Blueprint sales emails, stop on purchase", () => {
+  const free = [{ email: "ada@example.com", name: "Ada", token: "tok" }];
+  const now = wat("2026-11-07T09:00:00");
+  assert.deepEqual(ids(plan(now, input({ free }), cfg, steps, [])), ["F0"]);     // not B1, although she is a live lead too
+  const logs = [{ ...sentLog("F0"), sent_at: new Date(wat("2026-11-06T15:00:00")) }];
+  assert.deepEqual(ids(plan(now, input({ free, logs }), cfg, steps, [])), ["F1"]);
+  const purchases = [{ email: "ada@example.com", product: "bundle", atMs: now }];
+  assert.ok(!ids(plan(now, input({ free, logs, purchases }), cfg, steps, [])).includes("F1"));
 });
