@@ -326,8 +326,8 @@ Tomorrow I'm going to tell you about something different. It's not a PDF. It's m
 P.S. If you've already bought, thank you. Check your inbox for your next step.
 
 === A1 | lead | day 15 ===
-Subject: I'll look at your career. Here's the catch.
-Preview: Normally ₦1.3 million. Right now, 3 spots.
+Subject: I'll look at your career myself.
+Preview: Apply, and I'll tell you what I'd do next.
 
 Hey {{name}},
 
@@ -339,15 +339,13 @@ The **Artist Growth Intensive** is where I go through your career myself: your m
 
 Here's the thing about advice. A framework tells you what usually works. It can't tell you what's going wrong in *your* release, with *your* sound, for *your* audience. A fresh pair of eyes sees in one conversation what you've been walking past for months.
 
-I normally charge ₦1.3M to work personally with an artist on their strategy.
-
-For this offer I'm opening **3 spots at ₦99,700**. Not 30. Three. Because I put the time and attention into each artist myself. This is not a mass programme. It's direct access to me.
+I work with a small number of artists at a time, so you apply first. Because I put the time and attention into each artist myself, this is not a mass programme. It's direct access to me. Not every application is accepted.
 
 You'll leave with a clearer artist identity, a personalised growth strategy, a clear read on where you stand, what's working and what's wasting your time or money, and your priorities for the next moves.
 
 The promise is simple: **I'll look at your music career and tell you what I'd do next.**
 
-[See the Intensive and take a spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a1)
+[See the Intensive and apply →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a1)
 
 — Fineboy
 
@@ -361,8 +359,8 @@ Hey {{name}},
 
 Some people hesitate on the Intensive because they can't picture it. So here it is, step by step.
 
-1. **Apply.** You pay ₦99,700 to secure your spot.
-2. **Book your call.** Straight after payment, you pick your time.
+1. **Apply.** Fill in the short application so I can see where you are.
+2. **We talk.** If it's a fit, I reach out to you personally.
 3. **We deep-dive.** Your music, your positioning, your promotion, your platforms and what your strategy is right now.
 4. **Build your plan.** You leave with personalised direction and my guidance on how to implement it.
 
@@ -374,9 +372,9 @@ I look at three questions.
 
 It's for artists who have already released music and are serious about the next step. If you haven't released anything yet, start with the Blueprint first.
 
-And I'll be direct about the price. ₦99,700 is a fraction of the ₦1.3M I normally charge. The limit is not a trick. I can only give this kind of attention to a few artists at a time.
+And I'll be direct about who it's for. The limit is not a trick. I can only give this kind of attention to a few artists at a time, so the application is how we both find out if it's a fit.
 
-[Take your AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a2)
+[Apply for the Intensive →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a2)
 
 — Fineboy
 
@@ -402,7 +400,7 @@ I can't promise you the same number. Every artist and every song is different. W
 
 Streams turn into fans. Fans turn into revenue. But it starts with a plan that fits you.
 
-[Take your AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a3)
+[Apply for the Intensive →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a3)
 
 — Fineboy
 
@@ -416,7 +414,7 @@ Hey {{name}},
 
 This is the last email I'll send you about the Intensive for now.
 
-I don't want to push anyone into something they aren't ready for. If you're not ready, don't pay. Come back when you are.
+I don't want to push anyone into something they aren't ready for. If you're not ready, don't apply. Come back when you are.
 
 But if you've been reading my emails for three weeks and you keep thinking, "I need someone to look at my situation and tell me what to do", then you already know what this is.
 
@@ -424,9 +422,9 @@ In a year, you'll be in one of two places. You'll have put out more music the sa
 
 That is the whole choice.
 
-[Take your spot — ₦99,700 →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a4)
+[Apply for your spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=a4)
 
-Pay once. Book your strategy call straight after.
+If it's a fit, I'll reach out to you personally.
 
 — Fineboy
 
@@ -476,7 +474,7 @@ If you already know what you need:
 
 - Want the strategy written down? [The Blueprint, ₦35,000](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=n2)
 - Want the tools and the community? [The Artist Growth Bundle, ₦27,750](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=n2)
-- Want me to look at your career? [The Artist Growth Intensive, ₦99,700](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=n2)
+- Want me to look at your career? [The Artist Growth Intensive, by application](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=n2)
 
 But really, just reply.
 
@@ -571,15 +569,15 @@ Here's what I've learned. The artists who get the most from a framework are the 
 
 That's the **Artist Growth Intensive**. I go through your music, your positioning and your platforms, and tell you what I'd do next.
 
-I normally charge ₦1.3M for this. I'm opening **3 spots at ₦99,700**, because I put the time into each artist myself.
+I work with a small number of artists at a time, because I put the time into each one myself. You apply first.
 
 You already invested in the Blueprint. This is the step that applies it to you.
 
-[Take an AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=c3)
+[Apply for an AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=c3)
 
 — Fineboy
 
-P.S. Pay, then book your call straight away.
+P.S. Apply in a few minutes. If it's a fit, I'll reach out to you personally.
 
 === C4 | buyer-bundle | hours 48 ===
 Subject: You have the tools. Now let me see your career.
@@ -595,13 +593,13 @@ Now, a question. You have the Playbook, the Promo Guide and the 30 Days Release 
 
 The bundle gives you the framework. The **Artist Growth Intensive** is what happens after you have it. I go through your career specifically, your music, your positioning and your platforms, and tell you what I'd do next.
 
-I normally charge ₦1.3M. For this offer I'm opening **3 spots at ₦99,700**, because I give each artist my direct attention.
+I work with a small number of artists at a time, because I give each one my direct attention. You apply first.
 
-[Take an AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=c4)
+[Apply for an AGI spot →](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=c4)
 
 — Fineboy
 
-P.S. Pay once. Book your strategy call straight after.
+P.S. Apply in a few minutes. If it's a fit, I'll reach out to you personally.
 
 === R1 | free-unpaid | hours 2 ===
 Subject: One step left to get your Blueprint
