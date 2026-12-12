@@ -10,7 +10,8 @@ const { runReminders, sendConfirmationNow } = require("../live/reminders");
 const { esc } = require("../live/templates");
 const { liveStatus } = require("../live/status");
 const { runSequence, sendTest, sequenceStatus, deliverFree } = require("../sequence/engine");
-const { registerFree } = require("../sequence/free");
+const { registerFree, verifyLunchReference, markPaid, freeStatus } = require("../sequence/free");
+const { sequenceConfig } = require("../sequence/config");
 const { archiveFinishedLives } = require("../live/archive");
 
 // Public endpoints for the live registration page and the reminder scheduler.
@@ -81,11 +82,37 @@ router.post("/free", registerLimiter, async (req, res) => {
   if (!clean.ok) return res.status(400).json({ ok: false, error: clean.error });
   try {
     await registerFree(clean.value);
-    res.json({ ok: true });
-    setImmediate(() => deliverFree(clean.value.email));
+    res.json({ ok: true });          // the Blueprint itself is only sent once the lunch payment is verified (see /free/claim and the Paystack webhook)
   } catch (err) {
     console.error("[free] sign-up failed:", err.message);
     res.status(500).json({ ok: false, error: "Could not save your details." });
+  }
+});
+
+// POST /api/public/live/free/claim  { email, reference }   - called by the page Paystack sends lunch buyers back to.
+// Verifies the payment with Paystack itself, then unlocks and emails the Blueprint to the sign-up email.
+router.post("/free/claim", registerLimiter, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const email = String(body.email || "").trim().toLowerCase();
+  const reference = String(body.reference || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !/^[A-Za-z0-9._=-]{6,100}$/.test(reference)) {
+    return res.status(400).json({ ok: false, error: "Check your details and try again." });
+  }
+  const cfg = sequenceConfig();
+  if (!cfg.paystackSecret) return res.status(503).json({ ok: false, error: "Payments are not set up yet." });
+  try {
+    const row = await freeStatus(email);
+    if (!row) return res.status(404).json({ ok: false, error: "We could not find your sign-up. Use the email you signed up with." });
+    if (row.paid_at) { res.json({ ok: true, status: "already" }); setImmediate(() => deliverFree(email)); return; }
+    const v = await verifyLunchReference(reference, cfg);
+    if (!v.ok) return res.status(v.status).json({ ok: false, error: v.error });
+    const state = await markPaid({ email, reference, amountKobo: v.amountKobo, source: "claim" });
+    if (state === "reference-used") return res.status(409).json({ ok: false, error: "That payment has already been used." });
+    res.json({ ok: true, status: "paid" });
+    setImmediate(() => deliverFree(email));
+  } catch (err) {
+    console.error("[free] claim failed:", err.message);
+    res.status(500).json({ ok: false, error: "Could not confirm your payment. Try again in a minute." });
   }
 });
 

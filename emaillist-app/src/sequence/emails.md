@@ -603,15 +603,79 @@ I normally charge ₦1.3M. For this offer I'm opening **3 spots at ₦99,700**, 
 
 P.S. Pay once. Book your strategy call straight after.
 
-=== F0 | free | hours 0 ===
-Subject: Your 100K Streams Artist Blueprint is here
-Preview: Open it now, before life gets in the way.
+=== R1 | free-unpaid | hours 2 ===
+Subject: One step left to get your Blueprint
+Preview: Buy me lunch and it's yours.
 
 Hey {{name}},
 
-Here is your Blueprint.
+Your ₦35,000 100K Streams Artist Blueprint is ready. It's free. The one thing I ask is that you buy me lunch first, from ₦2,800.
 
-[Download the Blueprint →](https://fineboyproducer.com.ng/free/download/?utm_source=email&utm_campaign=f0)
+[Pick your lunch and unlock it →](https://fineboyproducer.com.ng/free/lunch/?utm_source=email&utm_campaign=r1)
+
+It takes under a minute. Use the same email you signed up with on the payment page, and your Blueprint lands in your inbox straight after.
+
+Paid already and nothing came? Just reply to this email.
+
+— Fineboy
+
+=== R2 | free-unpaid | day 1 ===
+Subject: Your Blueprint is still waiting
+Preview: Small chops, a proper lunch, or a big man lunch.
+
+Hey {{name}},
+
+Your Blueprint is still waiting for you.
+
+Most artists never write down a plan, so their music moves on luck. This is the plan.
+
+Buy me lunch from ₦2,800 and it's yours:
+
+[Unlock my Blueprint →](https://fineboyproducer.com.ng/free/lunch/?utm_source=email&utm_campaign=r2)
+
+— Fineboy
+
+P.S. Same email on the payment page, so I know where to send it.
+
+=== G1 | free-unpaid | day 3 ===
+Subject: Skip the Blueprint. Get the whole system.
+Preview: The Bundle includes the Blueprint.
+
+Hey {{name}},
+
+If a Blueprint is good, the full system is better.
+
+The **Artist Growth Bundle** includes the 100K Streams Artist Blueprint, plus the 30 Days Release Plan, the Secret Playbook, the No BS Promo Guide and the artist community.
+
+₦27,750, with a 90-day "No Long Talk" money-back guarantee.
+
+[Get the Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=g1)
+
+— Fineboy
+
+=== G2 | free-unpaid | day 5 ===
+Subject: Your next release is coming either way
+Preview: With a plan, or without one.
+
+Hey {{name}},
+
+You're going to release again. The only question is whether you go in with a plan.
+
+The Artist Growth Bundle gives you every move before the song drops, and the Blueprint comes inside it. ₦27,750.
+
+[Get the Bundle now →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=g2)
+
+— Fineboy
+
+=== F0 | free | hours 0 ===
+Subject: Your 100K Streams Artist Blueprint is here
+Preview: Thank you for the lunch. Open it now.
+
+Hey {{name}},
+
+Thank you for the lunch. Here is your Blueprint.
+
+[Download the Blueprint →]({{blueprint_url}})
 
 Don't save it for later. Open it tonight and write two sentences:
 

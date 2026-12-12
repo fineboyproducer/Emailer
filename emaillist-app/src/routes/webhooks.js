@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const { pool } = require("../db");
 const { sequenceConfig } = require("../sequence/config");
 const { verifyPaystackSignature, handlePaystackEvent } = require("../sequence/purchases");
+const { deliverFree } = require("../sequence/engine");
 const { forwardPaystack } = require("../sequence/forward");
 
 const router = express.Router();
@@ -193,6 +194,7 @@ router.post("/paystack", async (req, res) => {
     const result = await handlePaystackEvent(event, cfg);
     if (result.recorded) console.log(`[paystack] recorded ${result.recorded} purchase${result.created ? "" : " (already known)"}`);
     res.json({ ok: true, ...result });
+    if (result.lunch_paid) setImmediate(() => deliverFree(result.lunch_paid));
   } catch (err) {
     // 500 makes Paystack retry later, which is what we want if the database was briefly unavailable.
     console.error("[paystack] webhook handling failed:", err.message);

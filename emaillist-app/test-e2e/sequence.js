@@ -17,6 +17,7 @@ Object.assign(process.env, {
   PORT: String(PORT), APP_URL: `http://localhost:${PORT}`, RESEND_API_KEY: "re_test_key", FROM_EMAIL: "live@fineboyproducer.com.ng",
   FROM_NAME: "Fineboy Producer", CRON_SECRET: CRON, SUPABASE_DB_URL: "postgresql://u:p@127.0.0.1:1/none",
   SEQ_ENABLED: "true", SEQ_REPLY_TO: "hello@example.com", SEQ_TEST_EMAIL: "me@example.com", PAYSTACK_SECRET_KEY: PSK,
+  BLUEPRINT_DOWNLOAD_URL: "https://files.example/blueprint-private", PAYSTACK_API_BASE: "http://127.0.0.1:3996",
 });
 delete process.env.SITE_EXPORT_URL; delete process.env.SITE_EXPORT_SECRET;
 
@@ -26,7 +27,7 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
 
 (async () => {
   const A = new PGlite();
-  for (const f of ["schema.sql", "02_live_reminders.sql", "03_follow_up_sequence.sql"]) await A.exec(fs.readFileSync(path.join(APP, "sql", f), "utf8"));
+  for (const f of ["schema.sql", "02_live_reminders.sql", "03_follow_up_sequence.sql", "05_free_blueprint.sql"]) await A.exec(fs.readFileSync(path.join(APP, "sql", f), "utf8"));
   const run = async (text, params) => (params ? A.query(text, params) : (await A.exec(text)).slice(-1)[0] || { rows: [] });
   const shimClient = { query: run, release() {} };
   const shim = { pool: { query: run, connect: async () => shimClient, on() {} }, query: run, withTransaction: async (fn) => fn(shimClient) };
@@ -177,7 +178,7 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   h = await fetch(`${BASE}/api/public/live/sequence/test?step=B1`, { method: "POST", headers: { "x-cron-secret": CRON } }); assert.equal(h.status, 200);
   assert.equal(sent.at(-1).to, "me@example.com"); step("test endpoint: needs the secret");
   h = await fetch(`${BASE}/api/public/live/sequence/status`, { headers: { "x-cron-secret": CRON } }); const stj = await h.json();
-  assert.equal(stj.ok, true); assert.equal(stj.emails, 25); assert.equal(stj.paystackWebhookConfigured, true); assert.ok(!JSON.stringify(stj).includes(PSK));
+  assert.equal(stj.ok, true); assert.equal(stj.emails, 29); assert.equal(stj.paystackWebhookConfigured, true); assert.ok(!JSON.stringify(stj).includes(PSK));
   step("status endpoint: reports the setup and never shows a secret");
 
   // 10b. A one-off broadcast goes out the same way: daytime only, once per person, within the cap, after the sequence emails.
@@ -222,15 +223,44 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   h = await fetch(`${BASE}/api/public/live/cron?dry_run=1`, { method: "POST", headers: { "x-cron-secret": CRON } }); const cj = await h.json();
   assert.ok(cj.sequence && cj.sequence.dryRun === true); step("the existing scheduler call also runs the sequence (here as a dry run)");
 
-  // 12. Free Blueprint sign-up: saved, delivered once, and not repeated.
-  const freeSignup = () => fetch(`${BASE}/api/public/live/free`, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ first_name: "Zed", email: "zed@example.com" }) });
+  // 12. Free Blueprint: nothing is sent at sign-up. The Blueprint goes out only after a verified lunch payment.
+  const paystackStub = require("http").createServer((req, res) => {
+    const ref = decodeURIComponent(req.url.split("/").pop());
+    const pay = { ref_ok: { status: "success", currency: "NGN", amount: 280000 }, ref_big: { status: "success", currency: "NGN", amount: 500000000 }, ref_fail: { status: "failed", currency: "NGN", amount: 280000 }, ref_ok2: { status: "success", currency: "NGN", amount: 690000 } }[ref];
+    assert.equal(req.headers.authorization, `Bearer ${PSK}`);
+    res.writeHead(pay ? 200 : 404, { "content-type": "application/json" });
+    res.end(JSON.stringify(pay ? { status: true, data: pay } : { status: false }));
+  }).listen(3996);
+  const freeSignup = (email = "zed@example.com") => fetch(`${BASE}/api/public/live/free`, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ first_name: "Zed", email }) });
+  const claim = (email, reference) => fetch(`${BASE}/api/public/live/free/claim`, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ email, reference }) });
   assert.equal((await freeSignup()).status, 200); await sleep(400);
-  assert.equal((await freeSignup()).status, 200); await sleep(400);
+  assert.equal(to("zed@example.com").length, 0, "no Blueprint before lunch");
+  assert.equal((await claim("nobody@example.com", "ref_ok")).status, 404);
+  assert.equal((await claim("zed@example.com", "ref_fail")).status, 402);
+  assert.equal((await claim("zed@example.com", "ref_big")).status, 402, "a payment that is not a lunch amount does not unlock it");
+  assert.equal((await claim("zed@example.com", "ref_missing")).status, 402);
+  assert.equal((await claim("zed@example.com", "x")).status, 400);
+  assert.equal(to("zed@example.com").length, 0);
+  assert.equal((await claim("zed@example.com", "ref_ok")).status, 200); await sleep(500);
   assert.equal(to("zed@example.com").length, 1);
   assert.match(to("zed@example.com")[0].subject, /Blueprint is here/);
-  r = await runSequence({ dryRun: true });
-  assert.ok(!r.would_send.some((x) => x.startsWith("F0")));
-  step("free sign-up: Blueprint delivered once");
+  assert.match(to("zed@example.com")[0].html, /files\.example\/blueprint-private/);
+  assert.equal((await claim("zed@example.com", "ref_ok")).status, 200); await sleep(300);
+  assert.equal(to("zed@example.com").length, 1, "claiming twice sends once");
+  await freeSignup("amy@example.com"); await sleep(300);
+  assert.equal((await claim("amy@example.com", "ref_ok")).status, 409, "one payment cannot unlock two people");
+  assert.equal(to("amy@example.com").length, 0);
+  step("free sign-up: no Blueprint until lunch is verified with Paystack, then delivered once");
+
+  // The webhook unlocks it too (payer closed the page before the claim step).
+  await freeSignup("joy@example.com"); await sleep(300);
+  const lunchEvent = (email, amount, reference) => JSON.stringify({ event: "charge.success", data: { reference, amount, currency: "NGN", status: "success", customer: { email } } });
+  const post = (body) => fetch(`${BASE}/api/webhooks/paystack`, { method: "POST", headers: { "content-type": "application/json", "x-paystack-signature": crypto.createHmac("sha512", PSK).update(body).digest("hex") }, body });
+  assert.equal((await post(lunchEvent("joy@example.com", 690000, "wh_lunch_1"))).status, 200); await sleep(500);
+  assert.equal(to("joy@example.com").length, 1);
+  assert.equal((await q("select count(*)::int n from sequence_purchases where email='joy@example.com'"))[0].n, 0, "lunch is not a product purchase");
+  step("free sign-up: the Paystack webhook unlocks the Blueprint too, and lunch is not counted as a purchase");
+  paystackStub.close();
 
   console.log("\nSEQUENCE INTEGRATION CHECKS PASSED");
   process.exit(0);

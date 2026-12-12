@@ -20,10 +20,11 @@ const input = (over = {}) => ({ leads: [lead()], purchases: [], buyers: new Map(
 const ids = (jobs) => jobs.map((j) => j.step.id);
 const sentLog = (step, email = "ada@example.com") => ({ email, step, status: "sent", attempts: 1, updated_at: new Date() });
 
-test("content: all 25 emails parse, with the expected tracks and days", () => {
-  assert.equal(steps.length, 25);
-  assert.equal(new Set(steps.map((s) => s.id)).size, 25);
+test("content: all 29 emails parse, with the expected tracks and days", () => {
+  assert.equal(steps.length, 29);
+  assert.equal(new Set(steps.map((s) => s.id)).size, 29);
   assert.deepEqual(steps.filter((s) => s.track === "free").map((s) => `${s.id}:${s.n}`), ["F0:0", "F1:1", "F2:2", "F3:4"]);
+  assert.deepEqual(steps.filter((s) => s.track === "free-unpaid").map((s) => `${s.id}:${s.unit}${s.n}`), ["R1:hours2", "R2:day1", "G1:day3", "G2:day5"]);
   const lead = steps.filter((s) => s.track === "lead").map((s) => `${s.id}:${s.n}`).join(" ");
   assert.equal(lead, "B1:1 B2:2 B3:3 B4:4 B5:5 B6:6 U1:8 U2:10 U3:12 U4:14 A1:15 A2:17 A3:19 A4:21");
   assert.deepEqual(steps.filter((s) => s.track === "long").map((s) => s.id), ["N1", "N2", "N3"]);
@@ -40,6 +41,7 @@ test("content: no unfilled placeholders, no banned phrases, every link is https 
     assert.ok(s.body.includes("{{name}}"), `${s.id}: greets by name`);
     assert.ok(s.subject.length <= 70, `${s.id}: subject length ${s.subject.length}`);
     for (const m of s.body.matchAll(/\]\((.*?)\)/g)) {
+      if (m[1] === "{{blueprint_url}}") { assert.equal(s.id, "F0", "only the delivery email carries the private Blueprint link"); continue; }
       const u = new URL(m[1]);
       assert.equal(u.protocol, "https:", `${s.id}: ${m[1]}`);
       assert.ok(hosts.has(u.hostname), `${s.id}: unexpected host ${u.hostname}`);
@@ -199,11 +201,27 @@ test("plan: sequence emails are queued ahead of a broadcast when the daily cap i
 });
 
 test("free sign-ups: delivery first, then bundle emails by day, never the Blueprint sales emails, stop on purchase", () => {
-  const free = [{ email: "ada@example.com", name: "Ada", token: "tok" }];
+  const free = [{ email: "ada@example.com", name: "Ada", token: "tok", paid: true, joinedMs: wat("2026-11-06T14:00:00") }];
   const now = wat("2026-11-07T09:00:00");
   assert.deepEqual(ids(plan(now, input({ free }), cfg, steps, [])), ["F0"]);     // not B1, although she is a live lead too
   const logs = [{ ...sentLog("F0"), sent_at: new Date(wat("2026-11-06T15:00:00")) }];
   assert.deepEqual(ids(plan(now, input({ free, logs }), cfg, steps, [])), ["F1"]);
   const purchases = [{ email: "ada@example.com", product: "bundle", atMs: now }];
   assert.ok(!ids(plan(now, input({ free, logs, purchases }), cfg, steps, [])).includes("F1"));
+});
+
+test("free sign-ups who have not bought lunch: no Blueprint, two reminders then Bundle emails, stop on payment or purchase", () => {
+  const joinedMs = wat("2026-11-06T14:00:00");
+  const free = [{ email: "ada@example.com", name: "Ada", token: "tok", paid: false, joinedMs }];
+  const at = (iso) => ids(plan(wat(iso), input({ free, leads: [] }), cfg, steps, []));
+  assert.deepEqual(at("2026-11-06T14:30:00"), [], "too early for R1");
+  assert.deepEqual(at("2026-11-06T16:10:00"), ["R1"]);
+  assert.deepEqual(at("2026-11-07T09:00:00"), ["R2"]);
+  assert.deepEqual(at("2026-11-09T09:00:00"), ["G1"]);
+  assert.deepEqual(at("2026-11-11T09:00:00"), ["G2"]);
+  for (const t of ["2026-11-06T16:10:00", "2026-11-07T09:00:00", "2026-11-09T09:00:00"]) assert.ok(!at(t).includes("F0"), "never the Blueprint");
+  const paid = [{ ...free[0], paid: true }];
+  assert.ok(!ids(plan(wat("2026-11-07T09:00:00"), input({ free: paid, leads: [] }), cfg, steps, [])).includes("R2"), "paying stops the reminders");
+  const purchases = [{ email: "ada@example.com", product: "bundle", atMs: joinedMs }];
+  assert.deepEqual(ids(plan(wat("2026-11-09T09:00:00"), input({ free, leads: [], purchases }), cfg, steps, [])), [], "buying the Bundle stops everything");
 });

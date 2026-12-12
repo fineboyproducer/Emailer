@@ -32,6 +32,11 @@ function sequenceConfig(env = process.env) {
     replyTo: String(env.SEQ_REPLY_TO || "").trim(),
     paystackSecret: String(env.PAYSTACK_SECRET_KEY || "").trim(),
     amounts: parseAmounts(env.SEQ_PRODUCT_AMOUNTS),
+    // The three "buy me lunch" plates, in naira -> kobo. A payment of exactly one of these unlocks the free Blueprint.
+    lunchAmounts: String(env.SEQ_LUNCH_AMOUNTS || "2800,6900,13900").split(",").map((s) => Math.round(Number(s.trim()) * 100)).filter((n) => Number.isFinite(n) && n > 0),
+    // Where the Blueprint is downloaded from. Kept here (not in the public code) so it only ever goes out in the delivery email.
+    blueprintUrl: String(env.BLUEPRINT_DOWNLOAD_URL || "").trim(),
+    paystackApiBase: String(env.PAYSTACK_API_BASE || "https://api.paystack.co").replace(/\/$/, ""),
     fromName: env.LIVE_FROM_NAME || env.FROM_NAME || "",
     appUrl: (env.APP_URL || "").replace(/\/$/, ""),
   };

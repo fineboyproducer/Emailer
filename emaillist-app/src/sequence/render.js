@@ -28,7 +28,7 @@ function blocks(body) {
 
 function render(step, { name }, unsubscribeUrl, opts = {}) {
   const first = String(name || "").trim().split(/\s+/)[0] || "there";
-  const fill = (s) => s.split("{{name}}").join(first);
+  const fill = (s) => s.split("{{name}}").join(first).split("{{blueprint_url}}").join(opts.blueprintUrl || "");
   const body = fill(step.body);
 
   const p = "margin:0 0 18px;font:400 16px/1.65 Arial,Helvetica,sans-serif;color:#1a1a1a;";
@@ -48,7 +48,7 @@ function render(step, { name }, unsubscribeUrl, opts = {}) {
     }
   }
 
-  const reason = step.track === "free"
+  const reason = step.track.startsWith("free")
     ? "You're getting this because you asked for the free 100K Streams Artist Blueprint at fineboyproducer.com.ng."
     : step.track.startsWith("buyer")
     ? "You're getting this because you bought from Fineboy Producer."

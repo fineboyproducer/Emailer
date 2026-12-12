@@ -56,8 +56,24 @@ function plan(nowMs, { leads, purchases, buyers, logs, audience = [], free = [] 
   // Free Blueprint sign-ups. F0 delivers the Blueprint; the later emails count days from the day F0 went out
   // and stop as soon as the person buys anything.
   const freeSteps = steps.filter((s) => s.track === "free");
+  const unpaidSteps = steps.filter((s) => s.track === "free-unpaid");
   for (const person of free) {
     if (!wanted(person.email)) continue;
+    if (!person.paid) {
+      // Has not bought lunch yet, so no Blueprint. Two reminders, then the Bundle (which includes the Blueprint),
+      // counted from the sign-up. Everything stops the moment they pay lunch or buy anything.
+      if (bought.has(person.email) || !person.joinedMs) continue;
+      for (const step of unpaidSteps) {
+        const at = step.unit === "hours"
+          ? person.joinedMs + step.n * HOUR
+          : watDayStartMs(person.joinedMs) + step.n * DAY + cfg.sendHourWat * HOUR;
+        const window = step.unit === "hours" ? Math.min(12, cfg.leadLateHours) : cfg.leadLateHours;   // a missed "2 hours later" reminder is dropped, not sent next day beside the next email
+        if (nowMs < at || nowMs >= at + window * HOUR) continue;
+        if (!retryable(person.email, step.id)) continue;
+        jobs.push({ email: person.email, name: person.name, token: person.token, step, dueMs: at });
+      }
+      continue;
+    }
     const first = logBy.get(`${person.email}|F0`);
     for (const step of freeSteps) {
       let at = nowMs;
@@ -139,14 +155,16 @@ async function loadLeads() {
 
 async function loadFree() {
   const { rows } = await pool.query(
-    `SELECT lower(c.email) AS email, c.name, c.unsubscribe_token AS token
+    `SELECT lower(c.email) AS email, c.name, c.unsubscribe_token AS token,
+            (extract(epoch from fb.signed_up_at) * 1000)::bigint AS "joinedMs", (fb.paid_at IS NOT NULL) AS paid
        FROM contacts c
        JOIN contact_segments cs ON cs.contact_id = c.id
        JOIN segments s ON s.id = cs.segment_id
+       JOIN free_blueprint fb ON fb.email = lower(c.email)
       WHERE c.status = 'active' AND lower(s.name) = lower($1)`,
     [FREE_SEGMENT]
   );
-  return rows;
+  return rows.map((r) => ({ ...r, joinedMs: Number(r.joinedMs) }));
 }
 
 async function loadAudience() {
@@ -216,7 +234,7 @@ async function finish(logId, result) {
 
 function sendStep(cfg, step, who, token, opts = {}) {
   const url = unsubscribeUrl(cfg, token);
-  const { subject, html, text } = render(step, { name: who }, url, opts);
+  const { subject, html, text } = render(step, { name: who }, url, { ...opts, blueprintUrl: cfg.blueprintUrl });
   return sendEmail({
     to: opts.to,
     subject, html, text,
@@ -277,13 +295,16 @@ async function runSequence({ dryRun = false, now = Date.now() } = {}) {
   }
 }
 
-// Sends the Blueprint delivery email (F0) straight after a free sign-up. The person asked for it, so it does not
+// Sends the Blueprint delivery email (F0) once the lunch payment is verified. The person asked for it, so it does not
 // wait for SEQ_ENABLED or the daily cap. sequence_log makes sure it goes out only once.
 async function deliverFree(email) {
   const cfg = sequenceConfig();
   try {
     if (!configStatus().configured || !cfg.appUrl) return;
     if (cfg.onlyEmail && email !== cfg.onlyEmail) return;
+    if (!cfg.blueprintUrl) { console.error("[free] BLUEPRINT_DOWNLOAD_URL is not set: cannot deliver the Blueprint."); return; }
+    const paid = (await pool.query("SELECT 1 FROM free_blueprint WHERE email = $1 AND paid_at IS NOT NULL", [email])).rows[0];
+    if (!paid) return;                                            // the Blueprint is only for people who bought lunch
     const step = loadSteps().find((s) => s.id === "F0");
     const who = (await loadBuyers([email])).get(email);          // active contacts only
     if (!who) return;

@@ -2,6 +2,7 @@
 
 const crypto = require("crypto");
 const { pool } = require("../db");
+const { handleLunchPayment } = require("./free");
 
 // Paystack signs every webhook with HMAC-SHA512 of the raw body, using your secret key.
 function verifyPaystackSignature(rawBody, signature, secret) {
@@ -52,7 +53,7 @@ async function handlePaystackEvent(event, cfg) {
   const d = event.data || {};
   if (d.status && d.status !== "success") return { ignored: "payment not successful" };
   const product = productForAmount(d.amount, d.currency, cfg);
-  if (!product) return { ignored: "amount does not match an offer" };
+  if (!product) return (await handleLunchPayment(d, cfg)) || { ignored: "amount does not match an offer" };
   const customer = d.customer || {};
   const name = [customer.first_name, customer.last_name].filter(Boolean).join(" ");
   const result = await recordPurchase({
