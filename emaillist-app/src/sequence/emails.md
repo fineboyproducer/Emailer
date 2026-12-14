@@ -31,7 +31,7 @@ Most of them did not have a music problem. The songs were good. They had a strat
 
 That is why I say **Strategy Before Streams**. Streams are the result. Strategy is the cause.
 
-The 100K Streams Artist Blueprint is that strategy, written down. Four parts: Clarity, Structure, Identity, Momentum. One system. ₦35,000, one time. A PDF you can open the minute you pay.
+The 100K Streams Artist Blueprint is that strategy, written down. Four parts: Clarity, Structure, Identity, Momentum. One system. A PDF you can open the minute you get it.
 
 You registered for the live, so I think you already feel that something is missing.
 
@@ -83,7 +83,7 @@ If your last release went flat, don't spend on the next one yet. Get the structu
 
 — Fineboy
 
-P.S. The Blueprint is ₦35,000 once. No subscription. No upsell inside it.
+P.S. The Blueprint is a one-time purchase. No subscription. No upsell inside it.
 
 === B3 | lead | day 3 ===
 Subject: Same song. Two artists. Different year.
@@ -109,7 +109,7 @@ The Blueprint is the plan for the practice. Clarity, Structure, Identity, Moment
 
 Be Artist B.
 
-[Get the Blueprint — ₦35,000 →](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=b3)
+[Get the Blueprint →](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=b3)
 
 — Fineboy
 
@@ -121,7 +121,7 @@ Preview: Including who should not buy it.
 
 Hey {{name}},
 
-Let me answer the questions I'd ask before spending ₦35,000.
+Let me answer the questions I'd ask before spending a naira on it.
 
 **Who is it for?** Serious independent artists who want structure, not shortcuts.
 
@@ -168,7 +168,7 @@ That is the money that quietly disappears. Not because the music was bad. Becaus
 
 This is the exact reason I run the live, "How To Stop Wasting Money Promoting Your Songs". The waste usually starts before the money is spent.
 
-The Blueprint costs ₦35,000. Think of it as the thing you buy before the next spend, so the spend has somewhere to go.
+Think of the Blueprint as the thing you get before your next spend, so the spend has somewhere to go.
 
 If you are about to release again, this is the cheapest moment to get it right.
 
@@ -200,7 +200,7 @@ You've seen where I started. No connections, no platform, no plan. You've seen t
 
 The only thing left is whether you build with a plan or keep guessing.
 
-[Get the 100K Streams Artist Blueprint — ₦35,000 →](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=b6)
+[Get the 100K Streams Artist Blueprint →](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=b6)
 
 Pay securely with Paystack. Instant PDF access.
 
@@ -208,7 +208,7 @@ Whatever you choose, keep making music. Keep practising.
 
 — Fineboy
 
-P.S. If ₦35,000 is the blocker, say so. I have a different way in. Watch your inbox in two days.
+P.S. If the cost is the blocker, say so. I have a different way in. Watch your inbox in two days.
 
 === U1 | lead | day 8 ===
 Subject: A different way in
@@ -231,7 +231,7 @@ The **Artist Growth Bundle** is four tools, built to take you from guessing to a
 3. **Do It Or Break It: 30 Days Release Plan.** A day-by-day roadmap for the 30 days after you release, with a fillable scorecard.
 4. **Artist Community Access.** A Telegram community of independent artists on the same path.
 
-Regular price ₦400,000. Right now it's **₦27,750**.
+Four tools, one bundle, built for artists who are tired of guessing. See everything inside.
 
 [Get the bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=u1)
 
@@ -257,7 +257,7 @@ That's why I made **Do It Or Break It: the 30 Days Release Plan**.
 
 It's a day-by-day roadmap for the 30 days after you drop. It tells you what to do on day 2 and day 9 and day 23, when you'd normally be unsure or tired. It comes with a scorecard you fill in as you go and a review at the end, so you learn what actually worked and carry it into the next release.
 
-It is one of four tools in the Artist Growth Bundle, with the Secret Playbook, the Promo Guide and the artist community. ₦27,750 for all of it.
+It is one of four tools in the Artist Growth Bundle, with the Secret Playbook, the Promo Guide and the artist community, all in one bundle.
 
 Your next release deserves a plan for the 30 days that count.
 
@@ -293,7 +293,7 @@ Then the **community** gives you people to ask, compare and grow with.
 
 Imagine opening one folder on a Tuesday night, knowing exactly what the next step is. That is what this is.
 
-[Get the Artist Growth Bundle — ₦27,750 →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=u3)
+[Get the Artist Growth Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=u3)
 
 — Fineboy
 
@@ -317,7 +317,7 @@ If you want both, the two work together. Neither one waters down the other.
 
 What I don't want is for you to read all this, agree with it, and still release your next song the same way you released the last one.
 
-[Get the bundle — ₦27,750 →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=u4)
+[Get the bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=u4)
 
 Tomorrow I'm going to tell you about something different. It's not a PDF. It's me.
 
@@ -472,8 +472,8 @@ There is no wrong answer. I just want to know what you're facing, so I can send 
 
 If you already know what you need:
 
-- Want the strategy written down? [The Blueprint, ₦35,000](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=n2)
-- Want the tools and the community? [The Artist Growth Bundle, ₦27,750](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=n2)
+- Want the strategy written down? [The Blueprint](https://fineboyproducer.com.ng/blueprint/?utm_source=email&utm_campaign=n2)
+- Want the tools and the community? [The Artist Growth Bundle](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=n2)
 - Want me to look at your career? [The Artist Growth Intensive, by application](https://fineboyproducer.com.ng/work%20with%20me/?utm_source=email&utm_campaign=n2)
 
 But really, just reply.
@@ -549,7 +549,7 @@ If not, do it now. Two sentences. Then come back.
 
 Once your Clarity is sorted, the next place artists get stuck is the weeks right after a release. That's where the **Artist Growth Bundle** helps. It has the 30 Days Release Plan, the Secret Playbook, the Promo Guide and the artist community, and it pairs well with the Blueprint because one gives you the map and the other gives you the daily moves.
 
-₦27,750.
+See what's inside.
 
 [See the Artist Growth Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=c2)
 
@@ -607,7 +607,7 @@ Preview: Buy me lunch and it's yours.
 
 Hey {{name}},
 
-Your ₦35,000 100K Streams Artist Blueprint is ready. It's free. The one thing I ask is that you buy me lunch first, from ₦2,800.
+Your 100K Streams Artist Blueprint is ready. It's free. The one thing I ask is that you buy me lunch first, from ₦2,800.
 
 [Pick your lunch and unlock it →](https://fineboyproducer.com.ng/free/lunch/?utm_source=email&utm_campaign=r1)
 
@@ -645,7 +645,7 @@ If a Blueprint is good, the full system is better.
 
 The **Artist Growth Bundle** includes the 100K Streams Artist Blueprint, plus the 30 Days Release Plan, the Secret Playbook, the No BS Promo Guide and the artist community.
 
-₦27,750, with a 90-day "No Long Talk" money-back guarantee.
+It comes with a 90-day "No Long Talk" money-back guarantee.
 
 [Get the Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=g1)
 
@@ -659,7 +659,7 @@ Hey {{name}},
 
 You're going to release again. The only question is whether you go in with a plan.
 
-The Artist Growth Bundle gives you every move before the song drops, and the Blueprint comes inside it. ₦27,750.
+The Artist Growth Bundle gives you every move before the song drops, and the Blueprint comes inside it.
 
 [Get the Bundle now →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=g2)
 
@@ -698,7 +698,7 @@ If you're not sure, that's where releases die. Three good days, then silence.
 
 The **Artist Growth Bundle** is how you execute: the 30 Days Release Plan, the Secret Playbook, the No BS Promo Guide and the artist community.
 
-₦27,750.
+See the full plan inside.
 
 [Get the full plan →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f1)
 
@@ -716,7 +716,7 @@ Add it up. Then ask what stayed after the money stopped.
 
 It's not your talent. You've been paying for attention with no strategy behind it. Strategy works.
 
-The Artist Growth Bundle gives you that strategy as daily moves, for ₦27,750.
+The Artist Growth Bundle gives you that strategy as daily moves.
 
 [Stop guessing. Get the Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f2)
 
@@ -732,7 +732,7 @@ You're going to release again. The only question is whether you go in with a pla
 
 Picture it: you know every move before the song drops, and you're building fans who know your lyrics word for word.
 
-The Artist Growth Bundle is ₦27,750, with a 90-day "No Long Talk" money-back guarantee.
+The Artist Growth Bundle comes with a 90-day "No Long Talk" money-back guarantee.
 
 [Get the Bundle now →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f3)
 
