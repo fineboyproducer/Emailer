@@ -8,7 +8,8 @@ const FREE_SEGMENT = "Free Blueprint";
 // Adds a free Blueprint sign-up to the contact list (never changing an existing contact's status), files them in
 // the "Free Blueprint" segment and records them in free_blueprint, unpaid. Safe to call twice: a second sign-up
 // never resets the date or an earlier payment.
-async function registerFree(clean) {
+async function registerFree(clean, opts = {}) {
+  const free = !opts.requiresLunch;
   return withTransaction(async (client) => {
     await client.query(
       "INSERT INTO contacts (name, email, unsubscribe_token) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
@@ -24,8 +25,11 @@ async function registerFree(clean) {
       "INSERT INTO contact_segments (contact_id, segment_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
       [contact.id, segment.id]
     );
+    // Free mode: the sign-up itself unlocks the Blueprint (also for someone who signed up earlier and never paid lunch).
     await client.query(
-      "INSERT INTO free_blueprint (email, name) VALUES (lower($1), $2) ON CONFLICT (email) DO NOTHING",
+      free
+        ? "INSERT INTO free_blueprint (email, name, paid_at, paid_source) VALUES (lower($1), $2, now(), 'free') ON CONFLICT (email) DO UPDATE SET paid_at = COALESCE(free_blueprint.paid_at, now()), paid_source = COALESCE(free_blueprint.paid_source, 'free')"
+        : "INSERT INTO free_blueprint (email, name) VALUES (lower($1), $2) ON CONFLICT (email) DO NOTHING",
       [clean.email, clean.firstName]
     );
   });

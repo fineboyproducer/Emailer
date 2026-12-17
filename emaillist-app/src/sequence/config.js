@@ -35,6 +35,8 @@ function sequenceConfig(env = process.env) {
     // The three "buy me lunch" plates, in naira -> kobo. A payment of exactly one of these unlocks the free Blueprint.
     lunchAmounts: String(env.SEQ_LUNCH_AMOUNTS || "2800,6900,13900").split(",").map((s) => Math.round(Number(s.trim()) * 100)).filter((n) => Number.isFinite(n) && n > 0),
     // Where the Blueprint is downloaded from. Kept here (not in the public code) so it only ever goes out in the delivery email.
+    // false (default): the Blueprint is free, sent at sign-up. true: it is only sent after a verified lunch payment.
+    freeRequiresLunch: ["1", "true", "yes"].includes(String(env.FREE_REQUIRES_LUNCH || "").toLowerCase()),
     blueprintUrl: String(env.BLUEPRINT_DOWNLOAD_URL || "").trim(),
     paystackApiBase: String(env.PAYSTACK_API_BASE || "https://api.paystack.co").replace(/\/$/, ""),
     fromName: env.LIVE_FROM_NAME || env.FROM_NAME || "",

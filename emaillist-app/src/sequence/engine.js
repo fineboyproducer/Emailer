@@ -62,6 +62,7 @@ function plan(nowMs, { leads, purchases, buyers, logs, audience = [], free = [] 
     if (!person.paid) {
       // Has not bought lunch yet, so no Blueprint. Two reminders, then the Bundle (which includes the Blueprint),
       // counted from the sign-up. Everything stops the moment they pay lunch or buy anything.
+      if (!cfg.freeRequiresLunch) continue;   // lunch is not required any more: nothing about lunch is sent
       if (bought.has(person.email) || !person.joinedMs) continue;
       for (const step of unpaidSteps) {
         const at = step.unit === "hours"

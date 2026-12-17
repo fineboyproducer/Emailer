@@ -210,7 +210,8 @@ test("free sign-ups: delivery first, then bundle emails by day, never the Bluepr
   assert.ok(!ids(plan(now, input({ free, logs, purchases }), cfg, steps, [])).includes("F1"));
 });
 
-test("free sign-ups who have not bought lunch: no Blueprint, two reminders then Bundle emails, stop on payment or purchase", () => {
+test("free sign-ups who have not bought lunch (lunch mode): no Blueprint, two reminders then Bundle emails, stop on payment or purchase", () => {
+  const cfg = sequenceConfig({ APP_URL: "https://emailer.example", FREE_REQUIRES_LUNCH: "true" });
   const joinedMs = wat("2026-11-06T14:00:00");
   const free = [{ email: "ada@example.com", name: "Ada", token: "tok", paid: false, joinedMs }];
   const at = (iso) => ids(plan(wat(iso), input({ free, leads: [] }), cfg, steps, []));
@@ -224,4 +225,9 @@ test("free sign-ups who have not bought lunch: no Blueprint, two reminders then 
   assert.ok(!ids(plan(wat("2026-11-07T09:00:00"), input({ free: paid, leads: [] }), cfg, steps, [])).includes("R2"), "paying stops the reminders");
   const purchases = [{ email: "ada@example.com", product: "bundle", atMs: joinedMs }];
   assert.deepEqual(ids(plan(wat("2026-11-09T09:00:00"), input({ free, leads: [], purchases }), cfg, steps, [])), [], "buying the Bundle stops everything");
+});
+
+test("free mode (default): an unpaid sign-up is never sent lunch reminders", () => {
+  const free = [{ email: "ada@example.com", name: "Ada", token: "tok", paid: false, joinedMs: wat("2026-11-06T14:00:00") }];
+  for (const t of ["2026-11-06T16:10:00", "2026-11-07T09:00:00", "2026-11-09T09:00:00"]) assert.deepEqual(ids(plan(wat(t), input({ free, leads: [] }), cfg, steps, [])), []);
 });

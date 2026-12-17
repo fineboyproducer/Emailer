@@ -223,6 +223,7 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   h = await fetch(`${BASE}/api/public/live/cron?dry_run=1`, { method: "POST", headers: { "x-cron-secret": CRON } }); const cj = await h.json();
   assert.ok(cj.sequence && cj.sequence.dryRun === true); step("the existing scheduler call also runs the sequence (here as a dry run)");
 
+  process.env.FREE_REQUIRES_LUNCH = "true";   // block 12 tests the lunch-gated mode; free mode is tested right after it
   // 12. Free Blueprint: nothing is sent at sign-up. The Blueprint goes out only after a verified lunch payment.
   const paystackStub = require("http").createServer((req, res) => {
     const ref = decodeURIComponent(req.url.split("/").pop());
@@ -261,6 +262,22 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   assert.equal((await q("select count(*)::int n from sequence_purchases where email='joy@example.com'"))[0].n, 0, "lunch is not a product purchase");
   step("free sign-up: the Paystack webhook unlocks the Blueprint too, and lunch is not counted as a purchase");
   paystackStub.close();
+  delete process.env.FREE_REQUIRES_LUNCH;
+
+  // Free mode (the default): the Blueprint goes out at sign-up, no payment; the download link is available to sign-ups only; a past unpaid sign-up is unlocked by signing up again.
+  const linkFor = (email) => fetch(`${BASE}/api/public/live/free/link`, { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify({ email }) });
+  process.env.FREE_REQUIRES_LUNCH = "true"; await freeSignup("old@example.com"); await sleep(300); delete process.env.FREE_REQUIRES_LUNCH;
+  assert.equal(to("old@example.com").length, 0, "unpaid in lunch mode: nothing sent");
+  assert.equal((await linkFor("old@example.com")).status, 404, "no link for an unpaid sign-up");
+  assert.equal((await freeSignup("kai@example.com")).status, 200); await sleep(500);
+  assert.equal(to("kai@example.com").length, 1);
+  assert.match(to("kai@example.com")[0].html, /files\.example\/blueprint-private/);
+  assert.doesNotMatch(to("kai@example.com")[0].html, /lunch/i, "free mode: no mention of lunch");
+  const lk = await linkFor("kai@example.com"); assert.equal(lk.status, 200); assert.equal((await lk.json()).url, "https://files.example/blueprint-private");
+  assert.equal((await linkFor("stranger@example.com")).status, 404);
+  await freeSignup("old@example.com"); await sleep(500);
+  assert.equal(to("old@example.com").length, 1, "signing up again unlocks and sends the Blueprint");
+  step("free mode: Blueprint sent at sign-up, link only for sign-ups, earlier unpaid sign-up is unlocked by signing up again");
 
   console.log("\nSEQUENCE INTEGRATION CHECKS PASSED");
   process.exit(0);

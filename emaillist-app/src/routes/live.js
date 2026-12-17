@@ -81,11 +81,30 @@ router.post("/free", registerLimiter, async (req, res) => {
   const clean = cleanRegistration(body);
   if (!clean.ok) return res.status(400).json({ ok: false, error: clean.error });
   try {
-    await registerFree(clean.value);
-    res.json({ ok: true });          // the Blueprint itself is only sent once the lunch payment is verified (see /free/claim and the Paystack webhook)
+    const fcfg = sequenceConfig();
+    await registerFree(clean.value, { requiresLunch: fcfg.freeRequiresLunch });
+    res.json({ ok: true });
+    if (!fcfg.freeRequiresLunch) setImmediate(() => deliverFree(clean.value.email));   // free: the Blueprint goes out straight away
+    // (with FREE_REQUIRES_LUNCH on, it is only sent once the lunch payment is verified: see /free/claim and the Paystack webhook)
   } catch (err) {
     console.error("[free] sign-up failed:", err.message);
     res.status(500).json({ ok: false, error: "Could not save your details." });
+  }
+});
+
+// POST /api/public/live/free/link  { email }  - the download link for someone who signed up (free mode), so the page can show a button.
+router.post("/free/link", registerLimiter, async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const email = String(body.email || "").trim().toLowerCase();
+  const cfg = sequenceConfig();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !cfg.blueprintUrl) return res.status(404).json({ ok: false });
+  try {
+    const row = await freeStatus(email);
+    if (!row || !row.paid_at) return res.status(404).json({ ok: false });
+    res.json({ ok: true, url: cfg.blueprintUrl });
+  } catch (err) {
+    console.error("[free] link failed:", err.message);
+    res.status(500).json({ ok: false });
   }
 });
 

@@ -667,11 +667,11 @@ The Artist Growth Bundle gives you every move before the song drops, and the Blu
 
 === F0 | free | hours 0 ===
 Subject: Your 100K Streams Artist Blueprint is here
-Preview: Thank you for the lunch. Open it now.
+Preview: Open it now. It's yours.
 
 Hey {{name}},
 
-Thank you for the lunch. Here is your Blueprint.
+Here is your Blueprint. It's yours, free. No strings attached.
 
 [Download the Blueprint →]({{blueprint_url}})
 
