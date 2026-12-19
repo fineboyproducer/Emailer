@@ -17,10 +17,11 @@ Object.assign(process.env, {
   PORT: String(PORT), APP_URL: `http://localhost:${PORT}`, RESEND_API_KEY: "re_test_key", FROM_EMAIL: "live@fineboyproducer.com.ng",
   FROM_NAME: "Fineboy Producer", CRON_SECRET: CRON, SUPABASE_DB_URL: "postgresql://u:p@127.0.0.1:1/none",
   SEQ_ENABLED: "true", SEQ_REPLY_TO: "hello@example.com", SEQ_TEST_EMAIL: "me@example.com", PAYSTACK_SECRET_KEY: PSK,
-  BLUEPRINT_DOWNLOAD_URL: "https://files.example/blueprint-private", PAYSTACK_API_BASE: "http://127.0.0.1:3996",
+  BLUEPRINT_DOWNLOAD_URL: "http://127.0.0.1:3995/private-source.pdf", PAYSTACK_API_BASE: "http://127.0.0.1:3996",
 });
 delete process.env.SITE_EXPORT_URL; delete process.env.SITE_EXPORT_SECRET;
 
+require('http').createServer((rq, rs) => { rs.setHeader('content-type', 'application/pdf'); rs.end('%PDF-1.4 fake blueprint'); }).listen(3995);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const step = (n) => console.log("  ok  -", n);
 const wat = (iso) => new Date(iso + "+01:00").getTime();
@@ -245,7 +246,8 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   assert.equal((await claim("zed@example.com", "ref_ok")).status, 200); await sleep(500);
   assert.equal(to("zed@example.com").length, 1);
   assert.match(to("zed@example.com")[0].subject, /Blueprint is here/);
-  assert.match(to("zed@example.com")[0].html, /files\.example\/blueprint-private/);
+  assert.match(to("zed@example.com")[0].html, /free\/download\?e=zed%40example\.com&(?:amp;)?t=[0-9a-f]{32}/);
+  assert.doesNotMatch(to("zed@example.com")[0].html, /private-source/, "the private source never goes out");
   assert.equal((await claim("zed@example.com", "ref_ok")).status, 200); await sleep(300);
   assert.equal(to("zed@example.com").length, 1, "claiming twice sends once");
   await freeSignup("amy@example.com"); await sleep(300);
@@ -271,9 +273,13 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   assert.equal((await linkFor("old@example.com")).status, 404, "no link for an unpaid sign-up");
   assert.equal((await freeSignup("kai@example.com")).status, 200); await sleep(500);
   assert.equal(to("kai@example.com").length, 1);
-  assert.match(to("kai@example.com")[0].html, /files\.example\/blueprint-private/);
+  assert.match(to("kai@example.com")[0].html, /free\/download\?e=kai%40example\.com&(?:amp;)?t=[0-9a-f]{32}/);
+  assert.doesNotMatch(to("kai@example.com")[0].html, /private-source/);
   assert.doesNotMatch(to("kai@example.com")[0].html, /lunch/i, "free mode: no mention of lunch");
-  const lk = await linkFor("kai@example.com"); assert.equal(lk.status, 200); assert.equal((await lk.json()).url, "https://files.example/blueprint-private");
+  const lk = await linkFor("kai@example.com"); assert.equal(lk.status, 200); const dl = (await lk.json()).url; assert.match(dl, /free\/download\?e=kai%40example\.com&t=/);
+  const file = await fetch(dl); assert.equal(file.status, 200); assert.match(file.headers.get("content-disposition"), /attachment; filename="100K-Streams-Artist-Blueprint\.pdf"/); assert.match(await file.text(), /%PDF/);
+  assert.equal((await fetch(dl.replace(/t=[0-9a-f]+/, "t=" + "0".repeat(32)))).status, 404, "a wrong token gets nothing");
+  assert.equal((await fetch(dl.replace("kai%40", "old%40"))).status, 404, "a token only works for its own email");
   assert.equal((await linkFor("stranger@example.com")).status, 404);
   await freeSignup("old@example.com"); await sleep(500);
   assert.equal(to("old@example.com").length, 1, "signing up again unlocks and sends the Blueprint");

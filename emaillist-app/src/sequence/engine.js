@@ -233,9 +233,11 @@ async function finish(logId, result) {
   }
 }
 
+const { downloadUrl } = require("./download");
+
 function sendStep(cfg, step, who, token, opts = {}) {
   const url = unsubscribeUrl(cfg, token);
-  const { subject, html, text } = render(step, { name: who }, url, { ...opts, blueprintUrl: cfg.blueprintUrl });
+  const { subject, html, text } = render(step, { name: who }, url, { ...opts, blueprintUrl: downloadUrl(cfg, opts.to) });
   return sendEmail({
     to: opts.to,
     subject, html, text,
