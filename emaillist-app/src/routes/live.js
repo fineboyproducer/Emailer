@@ -12,7 +12,7 @@ const { liveStatus } = require("../live/status");
 const { runSequence, sendTest, sequenceStatus, deliverFree } = require("../sequence/engine");
 const { registerFree, verifyLunchReference, markPaid, freeStatus } = require("../sequence/free");
 const { sequenceConfig } = require("../sequence/config");
-const { downloadUrl, validToken, sourceUrl } = require("../sequence/download");
+const { downloadUrl, validToken, loadFile } = require("../sequence/download");
 const { archiveFinishedLives } = require("../live/archive");
 
 // Public endpoints for the live registration page and the reminder scheduler.
@@ -102,6 +102,7 @@ router.post("/free/link", registerLimiter, async (req, res) => {
   try {
     const row = await freeStatus(email);
     if (!row || !row.paid_at) return res.status(404).json({ ok: false });
+    loadFile(cfg).catch(() => {});   // warm the file so the click is instant
     res.json({ ok: true, url: downloadUrl(cfg, email) });
   } catch (err) {
     console.error("[free] link failed:", err.message);
@@ -118,18 +119,12 @@ router.get("/free/download", registerLimiter, async (req, res) => {
   try {
     const row = await freeStatus(email);
     if (!row || !row.paid_at) return res.status(404).type("text").send("This download link is not valid.");
-    const r = await fetch(sourceUrl(cfg.blueprintUrl), { redirect: "follow" });
-    const type = String(r.headers.get("content-type") || "");
-    if (!r.ok || !r.body || /text\/html/i.test(type)) {
-      console.error("[free] download source failed:", r.status, type);
-      return res.status(502).type("text").send("The download is not available right now. Please try again in a few minutes.");
-    }
-    res.setHeader("Content-Type", type || "application/pdf");
+    const f = await loadFile(cfg);
+    res.setHeader("Content-Type", f.type);
     res.setHeader("Content-Disposition", 'attachment; filename="100K-Streams-Artist-Blueprint.pdf"');
     res.setHeader("Cache-Control", "private, no-store");
-    const len = r.headers.get("content-length");
-    if (len) res.setHeader("Content-Length", len);
-    require("stream").Readable.fromWeb(r.body).on("error", () => res.destroy()).pipe(res);
+    res.setHeader("Content-Length", f.buf.length);
+    res.end(f.buf);
   } catch (err) {
     console.error("[free] download failed:", err.message);
     if (!res.headersSent) res.status(500).type("text").send("The download is not available right now. Please try again in a few minutes.");

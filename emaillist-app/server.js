@@ -149,4 +149,5 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(PORT, () => {
   console.log(`Email list app running at http://localhost:${PORT}`);
+  try { const { sequenceConfig } = require("./src/sequence/config"); const c = sequenceConfig(); if (c.blueprintUrl) require("./src/sequence/download").loadFile(c).catch((e) => console.error("[free] Blueprint prefetch failed:", e.message)); } catch (e) { /* best effort */ }
 });

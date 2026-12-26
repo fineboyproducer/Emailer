@@ -32,4 +32,26 @@ function sourceUrl(url) {
   return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t` : String(url);
 }
 
-module.exports = { sign, validToken, downloadUrl, sourceUrl };
+// The file is kept in memory after the first fetch, so a click starts the download at once instead of waiting on Google.
+let cache = null;   // { src, buf, type, at }
+const TTL = 6 * 60 * 60 * 1000;
+let loading = null;
+
+async function loadFile(cfg) {
+  const src = sourceUrl(cfg.blueprintUrl);
+  if (cache && cache.src === src && Date.now() - cache.at < TTL) return cache;
+  if (loading && loading.src === src) return loading.p;
+  const p = (async () => {
+    const r = await fetch(src, { redirect: "follow" });
+    const type = String(r.headers.get("content-type") || "");
+    if (!r.ok || /text\/html/i.test(type)) throw new Error(`source returned ${r.status} ${type}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (!buf.length || buf.length > 50 * 1024 * 1024) throw new Error("source file size is not usable");
+    cache = { src, buf, type: type || "application/pdf", at: Date.now() };
+    return cache;
+  })();
+  loading = { src, p };
+  try { return await p; } finally { loading = null; }
+}
+
+module.exports = { sign, validToken, downloadUrl, sourceUrl, loadFile };
