@@ -65,7 +65,7 @@ This system normally sells for ₦450,000. You get all of it for ₦27,750, back
 
 Fineboy Producer
 
-P.S. Your next release is coming either way. Go in with a system, or go in with a guess.
+P.S. Your next release is coming either way. Go in with a system, or go in guessing.
 
 === X3 | broadcast | on 2026-12-30 ===
 Subject: Imagine them knowing every lyric
