@@ -184,6 +184,11 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
 
   // 10b. A one-off broadcast goes out the same way: daytime only, once per person, within the cap, after the sequence emails.
   const bday = Date.parse("2026-11-20T10:00:00+01:00");
+  process.env.SEQ_BROADCAST_SEGMENTS = "No Such List";
+  r = await runSequence({ now: bday, dryRun: true });
+  assert.ok(!r.would_send.some((x) => x.startsWith("X1")), "a broadcast reaches only the chosen lists");
+  step("broadcast: contacts outside the chosen lists get nothing");
+  process.env.SEQ_BROADCAST_SEGMENTS = "*";
   r = await runSequence({ now: Date.parse("2026-11-20T03:00:00+01:00"), dryRun: true });
   assert.ok(!r.would_send.some((x) => x.startsWith("X1")), "no broadcast at 3 AM");
   r = await runSequence({ now: bday, dryRun: true });
@@ -197,6 +202,7 @@ const wat = (iso) => new Date(iso + "+01:00").getTime();
   r = await runSequence({ now: bday + 5 * 60000, dryRun: true });
   assert.ok(!r.would_send.some((x) => x.startsWith("X1 -> ada")), "never twice to the same person");
   step("broadcast: daytime only, one per person, link and unsubscribe present");
+  delete process.env.SEQ_BROADCAST_SEGMENTS;
 
   // 10c. Archiving finished lives: the live table empties, the sequence keeps every lead, history is kept.
   const { archiveFinishedLives } = require(path.join(APP, "src/live/archive.js"));

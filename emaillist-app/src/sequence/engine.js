@@ -168,9 +168,27 @@ async function loadFree() {
   return rows.map((r) => ({ ...r, joinedMs: Number(r.joinedMs) }));
 }
 
+// Broadcasts go only to these lists (segments), by name. Override with SEQ_BROADCAST_SEGMENTS (comma
+// separated names), or set it to * to send to every active contact.
+const BROADCAST_SEGMENTS_DEFAULT = "Free Blueprint,Just me";
+
 async function loadAudience() {
+  const raw = (process.env.SEQ_BROADCAST_SEGMENTS || BROADCAST_SEGMENTS_DEFAULT).trim();
+  if (raw === "*") {
+    const { rows } = await pool.query(
+      "SELECT lower(email) AS email, name, unsubscribe_token AS token FROM contacts WHERE status = 'active' ORDER BY id"
+    );
+    return rows;
+  }
+  const names = raw.split(",").map((n) => n.trim().toLowerCase()).filter(Boolean);
   const { rows } = await pool.query(
-    "SELECT lower(email) AS email, name, unsubscribe_token AS token FROM contacts WHERE status = 'active' ORDER BY id"
+    `SELECT DISTINCT ON (c.id) lower(c.email) AS email, c.name, c.unsubscribe_token AS token
+       FROM contacts c
+       JOIN contact_segments cs ON cs.contact_id = c.id
+       JOIN segments s ON s.id = cs.segment_id
+      WHERE c.status = 'active' AND lower(s.name) = ANY($1::text[])
+      ORDER BY c.id`,
+    [names]
   );
   return rows;
 }
