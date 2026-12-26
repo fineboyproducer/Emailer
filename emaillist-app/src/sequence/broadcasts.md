@@ -48,14 +48,14 @@ And right now, most artists are doing the opposite: spending money on promotion 
 
 The missing piece is the **system**.
 
-The **Artist Growth Bundle** is the full organic streams-getting system, built to start helping you blow up in under 4 months. When you apply it right, strangers become listeners, listeners become fans, and fans become the ones singing your song word for word.
+The **Artist Growth Bundle** is the full organic streams-getting system, built to help you start blowing up in under 4 months. When you apply it right, strangers become listeners, listeners become fans, and fans become the ones singing your song word for word.
 
 Inside:
 
-- The Secret Playbook
-- The No BS Promo Guide
-- Do It Or Break It: 30 Days Release Plan
-- Artist Community Access
+- **The Secret Playbook** (The Artist Brand and Fans Booster System)
+- **The No BS Guide** (The 100K Organic Streams Promo Hack Secrets)
+- **Do It Or Break It 30 Days Release Plan** (The Audience Building Content Strategy For Every Release)
+- **Artist Community Access** (Meet and connect with other artists like you that are crushing it right now)
 
 One artist applied this strategy and crossed 100,000 streams in under 4 months, built real fans, started performing at shows and featured one of the biggest artists in the East. Strategy works.
 
@@ -83,7 +83,12 @@ The difference isn't talent and it isn't budget. It's the system behind the rele
 
 237 artists have worked with me. The ones who got results stopped guessing and started applying a proven plan.
 
-The **Artist Growth Bundle** is the full organic streams-getting system: the Secret Playbook, the No BS Promo Guide, the 30 Days Release Plan and the Artist Community. Applied right, it's how fans end up singing your song word for word.
+The **Artist Growth Bundle** is the full organic streams-getting system. Applied right, it's how fans end up singing your song word for word.
+
+- **The Secret Playbook** (The Artist Brand and Fans Booster System)
+- **The No BS Guide** (The 100K Organic Streams Promo Hack Secrets)
+- **Do It Or Break It 30 Days Release Plan** (The Audience Building Content Strategy For Every Release)
+- **Artist Community Access** (Meet and connect with other artists like you that are crushing it right now)
 
 ₦27,750. 90-day "No Long Talk" money-back guarantee. You carry zero risk. I carry all of it.
 
