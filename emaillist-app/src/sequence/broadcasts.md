@@ -68,8 +68,8 @@ Fineboy Producer
 P.S. Your next release is coming either way. Go in with a system, or go in guessing.
 
 === X3 | broadcast | on 2026-12-30 ===
-Subject: Imagine them knowing every lyric
-Preview: Organic streams. Real fans. One system.
+Subject: Blow up in 4 months
+Preview: 100K streams in under 4 months. Here's the system.
 
 Hey {{name}},
 
@@ -79,7 +79,7 @@ Two versions of your next release.
 
 **Version two:** organic streams that keep growing. Listeners who replay your song. Fans who know every word and sing it back to you, at shows and in the comments.
 
-The difference isn't talent and it isn't budget. It's the system behind the release.
+The difference isn't talent and it isn't budget. It's the system behind the release, and it can start helping you blow up in under 4 months.
 
 237 artists have worked with me. The ones who got results stopped guessing and started applying a proven plan.
 
