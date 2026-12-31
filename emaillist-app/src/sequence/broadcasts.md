@@ -61,7 +61,7 @@ One artist applied this strategy and crossed 100,000 streams in under 4 months, 
 
 This system normally sells for ₦450,000. You get all of it for ₦27,750, backed by my 90-day "No Long Talk" money-back guarantee.
 
-[Yes, give me the system →](https://fineboyproducer.com.ng/free/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x2)
+[Yes, give me the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x2)
 
 Fineboy Producer
 
@@ -92,7 +92,7 @@ The **Artist Growth Bundle** is the full organic streams-getting system. Applied
 
 ₦27,750. 90-day "No Long Talk" money-back guarantee. You carry zero risk. I carry all of it.
 
-[Yes, I want the system →](https://fineboyproducer.com.ng/free/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x3)
+[Yes, I want the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x3)
 
 Fineboy Producer
 
