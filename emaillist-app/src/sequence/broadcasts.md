@@ -97,3 +97,60 @@ The **Artist Growth Bundle** is the full organic streams-getting system. Applied
 Fineboy Producer
 
 P.S. Reply and tell me what you're releasing next. I read every reply, and I'll tell you where to start.
+
+=== X4 | broadcast | on 2027-01-01 ===
+Subject: 2027: blow up in 4 months
+Preview: Same year for most artists. A different system for you.
+
+Hey {{name}},
+
+Happy New Year.
+
+Here's what will happen to most artists this year: same promoters, same empty streams, same "next one will be the one." Another 12 months, another lighter wallet, and still no fans who know the lyrics.
+
+You don't have to be one of them.
+
+The **Artist Growth Bundle** is the full organic streams-getting system, built to help you start blowing up in under 4 months. Apply it right, and strangers become listeners, listeners become fans, and fans become the ones singing your song word for word.
+
+Here's what you get:
+
+- **The Secret Playbook** (The Artist Brand and Fans Booster System)
+- **The No BS Guide** (The 100K Organic Streams Promo Hack Secrets)
+- **Do It Or Break It 30 Days Release Plan** (The Audience Building Content Strategy For Every Release)
+- **Artist Community Access** (Meet and connect with other artists like you that are crushing it right now)
+
+One artist used this strategy to cross 100,000 streams in under 4 months, perform at shows and feature one of the biggest artists in the East. The only thing that changed was the plan.
+
+It normally sells for ₦450,000. You can start 2027 with all of it for ₦27,750, and my 90-day "No Long Talk" money-back guarantee covers you.
+
+[Start 2027 with the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x4)
+
+Fineboy Producer
+
+P.S. Four months from now, you'll either have a system working for you, or you'll be saying "this year again." Pick now.
+
+=== X5 | broadcast | on 2027-01-04 ===
+Subject: Will this work for my music?
+Preview: The honest answer, and what happens if it doesn't.
+
+Hey {{name}},
+
+The question I get the most is: "Fineboy, will this work for my kind of music?"
+
+Here's the honest answer. The Artist Growth Bundle isn't about your genre. It's about how real listeners find an artist, stay, and turn into fans. That part is the same for every artist, whether you make Afrobeats, rap, gospel or anything else. Strategy works.
+
+It's the same system behind the artist who crossed 100,000 streams in under 4 months, and the 237 artists I've worked with.
+
+And if you're worried about wasting more money:
+
+- It's **₦27,750**, a fraction of what most artists hand to a single promoter for numbers that disappear.
+- It covers your whole release: the Secret Playbook, the No BS Guide, the 30 Days Release Plan and the Artist Community.
+- It comes with my 90-day "No Long Talk" money-back guarantee. If you apply it and it doesn't work for you, you get your money back. No long talk.
+
+You carry zero risk. The only thing you can lose is another release spent guessing.
+
+[Yes, give me the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x5)
+
+Fineboy Producer
+
+P.S. Still unsure? Reply and tell me what you make and where you're stuck. I read every reply.
