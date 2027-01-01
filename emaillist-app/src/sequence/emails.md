@@ -645,7 +645,7 @@ If a Blueprint is good, the full system is better.
 
 The **Artist Growth Bundle** includes the 100K Streams Artist Blueprint, plus the 30 Days Release Plan, the Secret Playbook, the No BS Promo Guide and the artist community.
 
-It comes with a 90-day "No Long Talk" money-back guarantee.
+It comes with a 1-year "No Long Talk" money-back guarantee.
 
 [Get the Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=g1)
 
@@ -732,7 +732,7 @@ You're going to release again. The only question is whether you go in with a pla
 
 Picture it: you know every move before the song drops, and you're building fans who know your lyrics word for word.
 
-The Artist Growth Bundle comes with a 90-day "No Long Talk" money-back guarantee.
+The Artist Growth Bundle comes with a 1-year "No Long Talk" money-back guarantee.
 
 [Get the Bundle now →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_campaign=f3)
 

@@ -59,7 +59,7 @@ Inside:
 
 One artist applied this strategy and crossed 100,000 streams in under 4 months, built real fans, started performing at shows and featured one of the biggest artists in the East. Strategy works.
 
-This system normally sells for ₦450,000. You get all of it for ₦27,750, backed by my 90-day "No Long Talk" money-back guarantee.
+This system normally sells for ₦450,000. You get all of it for ₦27,750, backed by my 1-year "No Long Talk" money-back guarantee.
 
 [Yes, give me the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x2)
 
@@ -90,7 +90,7 @@ The **Artist Growth Bundle** is the full organic streams-getting system. Applied
 - **Do It Or Break It 30 Days Release Plan** (The Audience Building Content Strategy For Every Release)
 - **Artist Community Access** (Meet and connect with other artists like you that are crushing it right now)
 
-₦27,750. 90-day "No Long Talk" money-back guarantee. You carry zero risk. I carry all of it.
+₦27,750. 1-year "No Long Talk" money-back guarantee. You carry zero risk. I carry all of it.
 
 [Yes, I want the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x3)
 
@@ -121,7 +121,7 @@ Here's what you get:
 
 One artist used this strategy to cross 100,000 streams in under 4 months, perform at shows and feature one of the biggest artists in the East. The only thing that changed was the plan.
 
-It normally sells for ₦450,000. You can start 2027 with all of it for ₦27,750, and my 90-day "No Long Talk" money-back guarantee covers you.
+It normally sells for ₦450,000. You can start 2027 with all of it for ₦27,750, and my 1-year "No Long Talk" money-back guarantee covers you.
 
 [Start 2027 with the system →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x4)
 
@@ -145,7 +145,7 @@ And if you're worried about wasting more money:
 
 - It's **₦27,750**, a fraction of what most artists hand to a single promoter for numbers that disappear.
 - It covers your whole release: the Secret Playbook, the No BS Guide, the 30 Days Release Plan and the Artist Community.
-- It comes with my 90-day "No Long Talk" money-back guarantee. If you apply it and it doesn't work for you, you get your money back. No long talk.
+- It comes with my 1-year "No Long Talk" money-back guarantee. If you apply it and it doesn't work for you, you get your money back. No long talk.
 
 You carry zero risk. The only thing you can lose is another release spent guessing.
 
