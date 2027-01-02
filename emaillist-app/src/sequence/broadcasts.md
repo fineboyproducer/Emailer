@@ -154,3 +154,25 @@ You carry zero risk. The only thing you can lose is another release spent guessi
 Fineboy Producer
 
 P.S. Still unsure? Reply and tell me what you make and where you're stuck. I read every reply.
+
+=== X6 | broadcast | on 2027-01-02 ===
+Subject: Happy New Year, {{name}}
+Preview: Here's to the year your music finally moves.
+
+Hey {{name}},
+
+Happy New Year.
+
+I want to start 2027 by saying thank you. You chose to learn strategy instead of guessing, and that already puts you ahead of most artists.
+
+Here's my wish for you this year: a song people actually replay. Fans who know every line and sing it back to you. Shows that book you. Streams that grow because real listeners found you, not because you paid for numbers that disappear.
+
+2027 can be the year your music finally moves. It starts with a plan.
+
+If you want the full system for it, it's here: [The Artist Growth Bundle →](https://fineboyproducer.com.ng/bundle/?utm_source=email&utm_medium=broadcast&utm_campaign=bundle_x6)
+
+Wishing you a big year,
+
+Fineboy Producer
+
+P.S. Reply and tell me your number one music goal for 2027. I read every reply.
